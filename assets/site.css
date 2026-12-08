@@ -108,3 +108,4 @@ footer nav{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bo
 }
 .tbl .ui{white-space:normal}
 @media (max-width:760px){.tbl th,.tbl td{padding:8px}.step-text{min-width:0}}
+@media (min-width:761px){.tbl td:first-child{white-space:nowrap}}

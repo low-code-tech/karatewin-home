@@ -7,7 +7,8 @@
 <meta name="description" content="Karate Win で大会を登録し、申込QRを発行して、届いた申込を確認するまでの手順を、画面の見本つきでご案内します。" />
 <link rel="canonical" href="https://www.karatewin.com/organizer" />
 <link rel="stylesheet" href="/assets/site.css" />
-<!-- karatewin-home organizer.html v1.0 (2026-12-09): 主催者向け。大会設定画面 admin-tournaments v1.8 と申込管理画面 admin-entries v2.1 の手順。画面の画像は架空の大会・選手名。 -->
+<!-- karatewin-home organizer.html v1.1 (2026-12-09): 見出しを「選手申込」に、ご利用までの流れを追加、クラス表の列（表示順・受付・申込）の説明と人数入りの画像、ボタン名の変更（admin-tournaments v1.9）、受付中の場所を赤枠で表示。
+     v1.0 (2026-12-09): 主催者向け。大会設定画面 admin-tournaments v1.8 と申込管理画面 admin-entries v2.1 の手順。画面の画像は架空の大会・選手名。 -->
 </head>
 <body>
 <header class="site-h"><div class="in">
@@ -19,7 +20,7 @@
 
 <div class="hero"><div class="hero-in">
   <span class="tag">大会の主催者・事務局の方へ</span>
-  <h1>大会を登録して、<br>QR コードで申込を受け付けます</h1>
+  <h1>大会を登録して、<br>選手申込を受け付けます</h1>
   <p>パソコンで大会とクラスを登録すると、申込用の QR コードができます。<br>保護者の方はスマートフォンでその QR を読み取り、選手を登録します。</p>
   <nav class="toc" aria-label="このページの内容">
     <a href="#flow">全体の流れ</a><a href="#prepare">用意するもの</a><a href="#steps">登録の手順</a><a href="#entries">申込の確認</a><a href="#faq">よくある質問</a>
@@ -46,7 +47,13 @@
       <li>大会の<b>要項</b>（大会名・開催日・会場・申込の締切・問い合わせ先）</li>
       <li>大会の<b>クラスの一覧</b>（前回のパンフレットなどにあるクラス名がそのまま使えます）</li>
     </ul></div>
-    <p class="note">管理画面の URL は、ログイン用のメールアドレスと一緒に Karate Win 運営からお知らせします。主催道場の管理者の方は、ご自分の道場が主催する大会だけを扱えます。</p>
+    <h3 style="font-size:20px;font-weight:900;margin:22px 4px 10px">ご利用までの流れ</h3>
+    <ol class="flow">
+      <li><b>Karate Win 運営へ、利用を申し込む</b><span>大会名・開催日・主催団体・事務局のご担当者（お名前・メールアドレス・電話番号）をお知らせください。大会要項やパンフレットの案があれば添えてください。</span></li>
+      <li><b>運営が、主催者であることを確かめる</b><span>大会要項の主催者名と、主催団体の公開されている連絡先などで確かめます。確認のため、お電話することがあります。</span></li>
+      <li><b>ログインの案内が届く</b><span>管理画面の URL とログイン用のメールアドレスをお送りします。初回のパスワードは、メールとは別の方法でお知らせします。</span></li>
+    </ol>
+    <p class="note">事務局のアカウントで扱えるのは、ご自分の大会だけです。大会が終わったら、アカウントの扱いを運営からご相談します。</p>
   </section>
 
   <section id="steps">
@@ -57,14 +64,14 @@
     <li class="step wide" id="step1">
       <div class="step-text"><span class="no" aria-hidden="true">1</span><h3><span class="sr">手順1　</span>大会設定の画面にログインする</h3>
         <p>お知らせしたメールアドレスとパスワードを入れて <span class="ui">ログイン</span> を押します。申込管理の画面も、同じメールアドレスとパスワードで入れます。</p></div>
-      <figure class="shot"><img src="images/org-t-login.jpg" alt="大会設定画面のログイン（見本）" loading="lazy" width="720" style="max-width:560px;margin:0 auto"></figure>
+      <figure class="shot"><img src="images/org-t-login.jpg" alt="大会設定画面のログイン（見本）" loading="lazy" width="720" style="width:100%;max-width:560px;margin:0 auto"></figure>
     </li>
 
     <li class="step wide" id="step2">
       <div class="step-text"><span class="no" aria-hidden="true">2</span><h3><span class="sr">手順2　</span>「新しい大会を登録」で大会の内容を入れる</h3>
         <p>左上の <span class="ui">＋ 新しい大会を登録</span> を押し、大会の内容を入れます。<span class="ui">必須</span> の付いた項目（大会名・開催日・会場）は必ず入れてください。</p>
         <ul>
-          <li><b>主催道場</b>：選ぶと、その道場の管理者もこの大会を扱えるようになります（大会事務局）。</li>
+          <li><b>主催道場</b>：主催する道場があれば選びます。なければ「指定しない」のままで構いません。</li>
           <li><b>受付の状態</b>：はじめは <b>「下書き」</b> のままにします。下書きでは SMS が送られないので、安心して試せます。</li>
           <li><b>申込開始日時・申込締切日時</b>：保護者が申し込める期間です。締切を過ぎると、保護者は内容を見るだけになります。</li>
           <li><b>事務局の連絡先</b>：申込画面の「お問い合わせ」に出ます。</li>
@@ -85,7 +92,13 @@
           <tr><td><span class="ui">＋ 1行追加</span></td><td>1つずつ足す、細かく直す</td></tr>
         </table>
         <div class="point">最後に必ず <span class="ui">クラスを保存</span> を押してください。保存するまでは確定しません（「まだ保存していない行があります」と出ます）。</div></div>
-      <figure class="shot"><img src="images/org-t-classes.jpg" alt="クラスの一覧の画面（見本）" loading="lazy" width="1440"></figure>
+      <figure class="shot"><img src="images/org-t-classes.jpg" alt="クラスの一覧の画面（見本）。表示順・受付・申込の列に色を付けています" loading="lazy" width="1440"><figcaption>赤く色を付けた3つの列の意味は、下の表のとおりです</figcaption></figure>
+      <table class="tbl">
+        <tr><th>列</th><th>意味</th></tr>
+        <tr><td><b>表示順</b></td><td>クラスが並ぶ順番です。数字の小さいクラスほど上に出ます（この表と、保護者が選ぶクラスの一覧の両方）。はじめから10、20、30…と10ずつ空けて振ってあるので、あいだに入れたいクラスは「25」のように、あいている数字にします。</td></tr>
+        <tr><td><b>受付</b></td><td>チェックが入っているクラスだけが、保護者の画面に出ます。申込を止めたいクラスは、チェックを外して <span class="ui">クラスを保存</span> を押します。</td></tr>
+        <tr><td><b>申込</b></td><td>そのクラスに申し込んだ選手の人数です。クラスを登録したばかりのときは「0」です。申込が始まると人数が増えていきます（<a href="#step8">手順8</a>）。保存前の行は「未保存」と出ます。</td></tr>
+      </table>
       <div class="shots2">
         <figure class="pc"><img src="images/org-t-template.jpg" alt="学年別のひな形から作るの画面（見本）" loading="lazy" width="500"><figcaption>学年別のひな形から作る</figcaption></figure>
         <figure class="pc"><img src="images/org-t-paste.jpg" alt="クラス名を貼り付けて取り込むの画面（見本）" loading="lazy" width="500"><figcaption>クラス名を貼り付けて取り込む</figcaption></figure>
@@ -100,7 +113,14 @@
           <li><b>学年</b>：「指定なし」のままだと、すべての学年の選手に表示されます。</li>
           <li><b>受付</b>：チェックを外すと、そのクラスは保護者の画面に出なくなります。</li>
         </ul>
-        <p><span class="ui">クラス名と学年・性別を点検</span> を押すと、クラス名と設定が食い違っている行を探し、名前どおりに直せます。直したら <span class="ui">クラスを保存</span> を押します。</p></div>
+        <p>学年や性別を1行ずつ選ぶのが大変なときは、<span class="ui">クラス名から学年・性別を自動で合わせる</span> を押します。クラス名（例：「小学3年女子」）を読み取って、次のことをします。</p>
+        <ul>
+          <li>学年が「指定なし」の行に、名前どおりの学年と性別を入れます。</li>
+          <li>名前と設定が食い違っている行（例：「小学3年女子」なのに性別が男子）を一覧にします。<span class="ui">名前からの設定に直す</span> を押すと、まとめて直ります。</li>
+          <li>名前から学年が分からない行は、名前を知らせるので、表で手で選んでください。</li>
+        </ul>
+        <p>すべて合っているときは「クラス名と学年・性別の設定は、すべて合っています」と出ます。直したあとは <span class="ui">クラスを保存</span> を押します。</p></div>
+      <figure class="shot"><img src="images/org-t-check.jpg" alt="クラス名から学年・性別を自動で合わせるを押したところ（見本）" loading="lazy" width="1016"><figcaption>赤枠のボタンを押したところ。1件を自動で設定し、食い違いが1件見つかった例です</figcaption></figure>
     </li>
 
     <li class="step wide" id="step5">
@@ -112,10 +132,11 @@
 
     <li class="step wide" id="step6">
       <div class="step-text"><span class="no" aria-hidden="true">6</span><h3><span class="sr">手順6　</span>「受付中」にして保存する</h3>
-        <p>大会の欄の <b>受付の状態</b> を「受付中」に変え、<span class="ui">大会と申込設定を保存</span> を押します。確認が出るので <span class="ui">受付中にする</span> を押します。</p>
+        <p>画面いちばん上の大会の欄を下へ進み、「申込の受付」にある <b>受付の状態</b> を「受付中」に変え、<span class="ui">大会と申込設定を保存</span> を押します。確認が出るので <span class="ui">受付中にする</span> を押します。</p>
         <p>受付中にすると、保護者の携帯電話に<b>実際の SMS が送られる</b>ようになります。</p>
         <div class="warn">受付中にできるのは、申込締切日時が入っていて、保存済みの申込用クラスが1つ以上あるときだけです。</div></div>
-      <figure class="shot"><img src="images/org-t-open-confirm.jpg" alt="受付を開始しますの確認（見本）" loading="lazy" width="1440"></figure>
+      <figure class="pc"><img src="images/org-t-open-status.jpg" alt="受付の状態を受付中に変えて保存するところ（見本）" loading="lazy" width="1030" style="display:block;width:100%;max-width:820px;height:auto;margin:0 auto"><figcaption>① 赤枠の「受付の状態」を「受付中」に変え、② 赤枠のボタンで保存</figcaption></figure>
+      <figure class="pc"><img src="images/org-t-open-confirm.jpg" alt="受付を開始しますの確認（見本）" loading="lazy" width="500" style="display:block;width:100%;max-width:460px;height:auto;margin:0 auto"><figcaption>③ 確認が出たら「受付中にする」</figcaption></figure>
     </li>
 
     <li class="step wide" id="step7">
@@ -127,9 +148,11 @@
 
     <li class="step wide" id="step8">
       <div class="step-text"><span class="no" aria-hidden="true">8</span><h3><span class="sr">手順8　</span>申込状況を見る</h3>
-        <p>大会設定の画面のいちばん下に、申込済みの人数と、選手ごとの種目とクラスが出ます。<span class="ui">更新</span> を押すと最新になります。クラスの表の「申込」の列には、クラスごとの人数が出ます。</p>
+        <p>大会設定の画面のいちばん下に、申込済みの人数と、選手ごとの種目とクラスが出ます。<span class="ui">更新</span> を押すと最新になります。</p>
         <p>「経路」が「道場一括」の申込は、道場からまとめて届いたものです。保護者の携帯電話番号は、この画面には表示しません。</p></div>
-      <figure class="shot"><img src="images/org-t-summary.jpg" alt="申込状況の画面（見本）" loading="lazy" width="1440"></figure>
+      <figure class="shot"><img src="images/org-t-summary.jpg" alt="申込状況の画面（見本）" loading="lazy" width="1440"><figcaption>申込状況（画面のいちばん下）</figcaption></figure>
+      <div class="step-text" style="padding-left:0"><p><b>クラスごとの人数</b>は、クラスの表の「申込」の列で見られます（赤く色を付けた列）。人数の多いクラスは、締切のあとにブロックを分けるときの目安になります。</p></div>
+      <figure class="shot"><img src="images/org-t-classes-count.jpg" alt="クラスの表の申込の列に人数が入った画面（見本）" loading="lazy" width="1440"><figcaption>申込が始まったあとのクラスの表。「申込」の列がクラスごとの人数です</figcaption></figure>
     </li>
 
     <li class="step wide" id="step9">
@@ -169,12 +192,12 @@
     <h2>よくある質問</h2>
     <details><summary>「受付中」にして保存できません</summary><p>申込締切日時が入っているか、保存済みの申込用クラスが1つ以上あるかを確かめてください。クラスを作ったあと <b>「クラスを保存」</b> を押していないと、クラスがないものとして扱われます。いったん「下書き」で保存し、クラスを登録・保存してから「受付中」にしてください。</p></details>
     <details><summary>QR を読み取っても、申込を始められません</summary><p>「出場クラスの準備がまだ整っていない」と出る場合は、クラスが保存されていません。「申込の受付は ○○ からです」と出る場合は、申込開始日時の前です。「申込は締め切りました」と出る場合は、締切日時を過ぎています。</p></details>
-    <details><summary>保護者の画面に、学年に合わないクラスが出ます</summary><p>そのクラスの学年が「指定なし」になっているか、クラス名と学年・性別の設定が食い違っています。<b>「クラス名と学年・性別を点検」</b> を押して直し、「クラスを保存」を押してください。保存のあと、スマートフォンの申込画面を読み込み直すと反映されます。</p></details>
+    <details><summary>保護者の画面に、学年に合わないクラスが出ます</summary><p>そのクラスの学年が「指定なし」になっているか、クラス名と学年・性別の設定が食い違っています。<b>「クラス名から学年・性別を自動で合わせる」</b> を押して直し、「クラスを保存」を押してください。保存のあと、スマートフォンの申込画面を読み込み直すと反映されます。</p></details>
     <details><summary>クラスを削除できません</summary><p>申込が入っているクラスは削除できません。そのクラスの <b>「受付」のチェックを外して保存</b> すると、保護者の画面に出なくなります。</p></details>
     <details><summary>前の大会のクラスをコピーしても0件になります</summary><p>コピーできるのは、この画面でクラスを登録した大会だけです。それより前の大会は、<b>「クラス名を貼り付けて取り込む」</b> で、パンフレットのクラス名を貼り付けて作ってください。</p></details>
     <details><summary>一部・二部のように、締切後に分けるクラスは？</summary><p>区分を「編成用」にしてください。保護者は学年・性別ごとの「申込用」クラスを選び、締切後に運営が一部・二部へ振り分けます。クラス名の末尾が「一部」「二部」のものを貼り付けて取り込むと、自動で編成用になります。</p></details>
     <details><summary>道場からまとめて申し込みたいと言われました</summary><p>道場からの一括申込にも対応しています。その場合も、大会当日に試合速報を SMS でお送りするため、保護者の携帯電話番号を必ずお届けいただいています。進め方は Karate Win 運営へご相談ください。</p></details>
-    <details><summary>「保存できませんでした（この大会を編集する権限がありません）」と出ます</summary><p>ログインしたアカウントが、その大会の主催道場の管理者になっていません。Karate Win 運営へご連絡ください。</p></details>
+    <details><summary>「保存できませんでした（この大会を編集する権限がありません）」と出ます</summary><p>ログインしたアカウントが、その大会の事務局として登録されていません。Karate Win 運営へご連絡ください。</p></details>
   </section>
 </main>
 
