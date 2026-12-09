@@ -7,7 +7,8 @@
 <meta name="description" content="Karate Win で大会を登録し、申込QRを発行して、届いた申込を確認するまでの手順を、画面の見本つきでご案内します。" />
 <link rel="canonical" href="https://www.karatewin.com/organizer" />
 <link rel="stylesheet" href="/assets/site.css" />
-<!-- karatewin-home organizer.html v1.2 (2026-12-09): 大会事務局を「運営が大会ごとに登録したアカウント」に変更（admin-tournaments v2.0 ／ kw_office_v2.sql）。事務局欄の説明と画像を追加。
+<!-- karatewin-home organizer.html v1.3 (2026-12-09): 利用申込フォーム（/apply）への導線を追加。
+     v1.2 (2026-12-09): 大会事務局を「運営が大会ごとに登録したアカウント」に変更（admin-tournaments v2.0 ／ kw_office_v2.sql）。事務局欄の説明と画像を追加。
      v1.1 (2026-12-09): 見出しを「選手申込」に、ご利用までの流れを追加、クラス表の列（表示順・受付・申込）の説明と人数入りの画像、ボタン名の変更（admin-tournaments v1.9）、受付中の場所を赤枠で表示。
      v1.0 (2026-12-09): 主催者向け。大会設定画面 admin-tournaments v1.8 と申込管理画面 admin-entries v2.1 の手順。画面の画像は架空の大会・選手名。 -->
 </head>
@@ -15,7 +16,7 @@
 <header class="site-h"><div class="in">
   <a class="brand" href="/">KARATE WIN</a>
   <nav class="gnav" aria-label="サイト内">
-    <a href="/">Karate Win とは</a><a href="/organizer" aria-current="page">主催者の方へ</a><a href="/parents">保護者の方へ</a>
+    <a href="/">Karate Win とは</a><a href="/organizer" aria-current="page">主催者の方へ</a><a href="/parents">保護者の方へ</a><a class="cta-nav" href="/apply">利用申込</a>
   </nav>
 </div></header>
 
@@ -24,7 +25,7 @@
   <h1>大会を登録して、<br>選手申込を受け付けます</h1>
   <p>パソコンで大会とクラスを登録すると、申込用の QR コードができます。<br>保護者の方はスマートフォンでその QR を読み取り、選手を登録します。</p>
   <nav class="toc" aria-label="このページの内容">
-    <a href="#flow">全体の流れ</a><a href="#prepare">用意するもの</a><a href="#steps">登録の手順</a><a href="#entries">申込の確認</a><a href="#faq">よくある質問</a>
+    <a href="/apply" style="background:var(--gold);color:var(--navy);border-color:var(--gold)">利用申込はこちら</a><a href="#flow">全体の流れ</a><a href="#prepare">用意するもの</a><a href="#steps">登録の手順</a><a href="#entries">申込の確認</a><a href="#faq">よくある質問</a>
   </nav>
 </div></div>
 
@@ -50,7 +51,7 @@
     </ul></div>
     <h3 style="font-size:20px;font-weight:900;margin:22px 4px 10px">ご利用までの流れ</h3>
     <ol class="flow">
-      <li><b>Karate Win 運営へ、利用を申し込む</b><span>大会名・開催日・主催団体・事務局のご担当者（お名前・メールアドレス・電話番号）をお知らせください。大会要項やパンフレットの案があれば添えてください。</span></li>
+      <li><b><a href="/apply">利用申込フォーム</a>から申し込む</b><span>主催団体・事務局のご担当者（お名前・メールアドレス・電話番号）・大会の内容を送ってください。大会要項やパンフレットの案は、運営からの連絡のときにお送りいただきます。</span></li>
       <li><b>運営が、主催者であることを確かめる</b><span>大会要項の主催者名と、主催団体の公開されている連絡先などで確かめます。確認のため、お電話することがあります。</span></li>
       <li><b>ログインの案内が届く</b><span>運営が事務局のアカウントを用意し、管理画面の URL とログイン用のメールアドレスをお送りします。初回のパスワードは、メールとは別の方法でお知らせします。</span></li>
     </ol>
@@ -207,7 +208,7 @@
 </main>
 
 <footer>
-  <nav><a href="/">Karate Win とは</a><a href="/organizer">主催者の方へ</a><a href="/parents">保護者の方へ</a></nav>
+  <nav><a href="/">Karate Win とは</a><a href="/organizer">主催者の方へ</a><a href="/parents">保護者の方へ</a><a href="/apply">大会での利用申込</a></nav>
   Karate Win ／ 運営：株式会社ローコードテック
 </footer>
 </body>

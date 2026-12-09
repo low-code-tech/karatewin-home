@@ -15,6 +15,8 @@ a{color:var(--blue)}
 .gnav a{color:#dbe3f2;text-decoration:none;font-weight:800;font-size:15px;padding:7px 12px;border-radius:8px}
 .gnav a:hover{background:#1c2f57;color:#fff}
 .gnav a[aria-current=page]{background:#fff;color:var(--navy)}
+.gnav a.cta-nav{background:var(--gold);color:var(--navy)}
+.gnav a.cta-nav[aria-current=page]{outline:2px solid #fff}
 
 /* ヒーロー */
 .hero{background:var(--navy);color:#fff;padding:26px 20px 40px}

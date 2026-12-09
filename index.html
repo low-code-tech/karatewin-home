@@ -7,7 +7,8 @@
 <meta name="description" content="Karate Win は、空手道大会の申込受付・試合タイマーと得点表示・トーナメント表の試合速報・試合動画をつなぐ大会運営サービスです。" />
 <link rel="canonical" href="https://www.karatewin.com/" />
 <link rel="stylesheet" href="/assets/site.css" />
-<!-- karatewin-home index.html v2.0 (2026-12-09): トップを「Karate Win とは」に変更。保護者向けの手順は /parents、主催者向けは /organizer へ。 -->
+<!-- karatewin-home index.html v2.1 (2026-12-09): 大会で使いたい主催者向けに「利用申込」（/apply）への導線を追加。
+     v2.0 (2026-12-09): トップを「Karate Win とは」に変更。保護者向けの手順は /parents、主催者向けは /organizer へ。 -->
 <style>
   .hero{padding:40px 20px 52px}
   .hero h1{font-size:34px}
@@ -19,14 +20,14 @@
   .live h3{font-size:21px;font-weight:900;margin-bottom:8px}
   .live p{color:var(--txt2)}
   .live p + p{margin-top:8px}
-  @media (max-width:760px){.hero h1{font-size:24px}.live{grid-template-columns:1fr}}
+  @media (max-width:760px){.hero h1{font-size:24px}.live{grid-template-columns:1fr}#contact .box{grid-template-columns:1fr!important}}
 </style>
 </head>
 <body>
 <header class="site-h"><div class="in">
   <a class="brand" href="/">KARATE WIN</a>
   <nav class="gnav" aria-label="サイト内">
-    <a href="/" aria-current="page">Karate Win とは</a><a href="/organizer">主催者の方へ</a><a href="/parents">保護者の方へ</a>
+    <a href="/" aria-current="page">Karate Win とは</a><a href="/organizer">主催者の方へ</a><a href="/parents">保護者の方へ</a><a class="cta-nav" href="/apply">利用申込</a>
   </nav>
 </div></header>
 
@@ -34,7 +35,7 @@
   <span class="tag">空手道大会の運営サービス</span>
   <h1>空手の大会を、申込から<br>試合速報・試合動画まで、ひとつに。</h1>
   <p>Karate Win は、大会の申込受付、試合のタイマーと得点表示、トーナメント表の試合速報、試合動画をつなぐサービスです。<br>大会事務局の手間を減らし、保護者の方には、お子さまの試合をスマートフォンでお届けします。</p>
-  <div class="cta"><a class="p" href="/organizer">大会を主催する方へ</a><a class="s" href="/parents">選手を申し込む保護者の方へ</a></div>
+  <div class="cta"><a class="p" href="/apply">大会で使いたい方（利用申込）</a><a class="s" href="/organizer">主催者向けの使い方</a><a class="s" href="/parents">選手を申し込む保護者の方へ</a></div>
 </div></div>
 
 <main>
@@ -42,7 +43,7 @@
     <h2>はじめての方へ</h2>
     <div class="doors">
       <a class="door" href="/organizer"><span class="who">主催者・大会事務局</span><h3>大会の登録と申込受付</h3>
-        <p>パソコンで大会とクラスを登録すると、申込用の QR コードができます。届いた申込は画面で確認し、CSV で取り出せます。</p><span class="go">手順を見る →</span></a>
+        <p>パソコンで大会とクラスを登録すると、申込用の QR コードができます。届いた申込は画面で確認し、CSV で取り出せます。はじめての方は、まず利用申込をお送りください。</p><span class="go">手順を見る →</span></a>
       <a class="door" href="/parents"><span class="who">保護者の方</span><h3>選手の登録（大会申込）</h3>
         <p>パンフレットの QR コードを読み取り、携帯電話の SMS で確認して、選手を登録します。5分ほどで終わります。</p><span class="go">手順を見る →</span></a>
     </div>
@@ -94,16 +95,24 @@
   </section>
 
   <section id="contact">
-    <h2>導入のご相談</h2>
-    <div class="box">
-      <p>大会での Karate Win のご利用については、運営会社の株式会社ローコードテックまでお問い合わせください。</p>
-      <!-- TODO: お問い合わせ先（メールアドレス・フォームのURLなど）をここに入れる -->
+    <h2>大会で使いたい方へ</h2>
+    <div class="box" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center">
+      <div>
+        <p style="font-weight:800;font-size:18px;margin-bottom:6px">利用申込から、大会の申込受付まで</p>
+        <ol style="margin-left:1.3em;color:var(--txt2)">
+          <li>このサイトの申込フォームから、主催団体・ご担当者・大会の内容を送る</li>
+          <li>運営が主催者であることを確かめ、管理画面のご案内をお送りする</li>
+          <li>管理画面で大会を登録し、QR コードで選手申込を受け付ける</li>
+        </ol>
+      </div>
+      <a href="/apply" style="display:inline-block;text-decoration:none;background:var(--navy);color:#fff;font-weight:900;font-size:18px;padding:14px 26px;border-radius:12px;white-space:nowrap">利用申込へ進む →</a>
     </div>
+    <p class="note">使い方は <a href="/organizer">主催者の方へ</a> のページで、画面の見本つきでご案内しています。</p>
   </section>
 </main>
 
 <footer>
-  <nav><a href="/">Karate Win とは</a><a href="/organizer">主催者の方へ</a><a href="/parents">保護者の方へ</a></nav>
+  <nav><a href="/">Karate Win とは</a><a href="/organizer">主催者の方へ</a><a href="/parents">保護者の方へ</a><a href="/apply">大会での利用申込</a></nav>
   Karate Win ／ 運営：株式会社ローコードテック
 </footer>
 </body>

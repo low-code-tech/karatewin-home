@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Karate Win｜大会での利用申込</title>
+<meta name="description" content="Karate Win を大会で使いたい主催者・大会事務局の方の申込フォームです。内容を確かめたうえで、運営から管理画面のご案内をお送りします。" />
+<link rel="canonical" href="https://www.karatewin.com/apply" />
+<link rel="stylesheet" href="/assets/site.css" />
+<!-- karatewin-home apply.html v1.0 (2026-12-09): 主催者からの利用申込フォーム。送信先は Supabase の関数 kw_org_apply（kw_org_apply_v1.sql）。 -->
+<style>
+  .form{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:18px}
+  .form h3{font-size:19px;font-weight:900;margin:6px 0 14px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+  .form h3:not(:first-child){margin-top:26px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .f{margin-bottom:14px}
+  .f label,.f .lbl{display:block;font-weight:800;font-size:16px;margin-bottom:4px}
+  .req{color:#fff;background:var(--red);font-size:12px;font-weight:700;margin-left:8px;padding:1px 7px;border-radius:4px;vertical-align:2px}
+  .opt{color:var(--txt3);font-size:13px;font-weight:600;margin-left:6px}
+  .f input[type=text],.f input[type=email],.f input[type=tel],.f select,.f textarea{width:100%;height:50px;padding:0 12px;font:inherit;font-size:17px;border:2px solid var(--line2);border-radius:10px;background:#fff;color:var(--txt)}
+  .f textarea{height:auto;min-height:110px;padding:10px 12px;line-height:1.7}
+  .f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(11,87,208,.2)}
+  .f .hint{font-size:14px;color:var(--txt3);margin-top:4px}
+  .f.bad input,.f.bad select{border-color:var(--red);background:#fff6f6}
+  .f .err{display:none;color:var(--red);font-weight:700;font-size:15px;margin-top:4px}
+  .f.bad .err{display:block}
+  .checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .f label.ck,.ck{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:700}
+  .ck input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:var(--navy)}
+  .ck small{display:block;font-weight:600;color:var(--txt3);font-size:14px}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .submit{display:block;width:100%;min-height:58px;border:none;border-radius:12px;background:var(--navy);color:#fff;font:inherit;font-size:19px;font-weight:900;cursor:pointer;margin-top:8px}
+  .submit:disabled{opacity:.5;cursor:not-allowed}
+  .msg{border-radius:10px;padding:12px 14px;font-weight:700;margin:12px 0}
+  .msg.err{background:#ffe6e8;border:2px solid #d9485a;color:#9a1020}
+  .done{background:#fff;border:2px solid #4caf73;border-radius:16px;padding:26px}
+  .done h2{border-left-color:#176b3a}
+  @media (max-width:760px){.row,.checks{grid-template-columns:1fr}.form{padding:18px}}
+</style>
+</head>
+<body>
+<header class="site-h"><div class="in">
+  <a class="brand" href="/">KARATE WIN</a>
+  <nav class="gnav" aria-label="サイト内">
+    <a href="/">Karate Win とは</a><a href="/organizer">主催者の方へ</a><a href="/parents">保護者の方へ</a><a class="cta-nav" href="/apply" aria-current="page">利用申込</a>
+  </nav>
+</div></header>
+
+<div class="hero"><div class="hero-in">
+  <span class="tag">大会の主催者・事務局の方へ</span>
+  <h1>大会での利用申込</h1>
+  <p>Karate Win を大会で使いたい方は、このフォームからお申し込みください。<br>内容を確かめたうえで、運営から管理画面のご案内をお送りします。</p>
+</div></div>
+
+<main>
+  <section id="steps">
+    <h2>お申し込みのあとの流れ</h2>
+    <ol class="flow">
+      <li><b>このフォームで申し込む</b><span>主催団体・ご担当者・大会の内容をお知らせください。</span></li>
+      <li><b>運営が、主催者であることを確かめる</b><span>主催団体の公開されている連絡先などで確かめます。確認のため、お電話することがあります。</span></li>
+      <li><b>管理画面のご案内が届く</b><span>管理画面の URL とログイン用のメールアドレスをお送りします。初回のパスワードは、メールとは別の方法でお知らせします。</span></li>
+      <li><b>大会を登録して、選手申込を受け付ける</b><span>手順は <a href="/organizer">主催者の方へ</a> のページで、画面の見本つきでご案内しています。</span></li>
+    </ol>
+  </section>
+
+  <section id="form-area">
+    <h2>申込フォーム</h2>
+    <form class="form" id="f" novalidate>
+      <h3>主催団体</h3>
+      <div class="f" id="w-org_name"><label for="org_name">主催団体の名前<span class="req">必須</span></label>
+        <input type="text" id="org_name" maxlength="100" autocomplete="organization" placeholder="例：〇〇市空手道連盟" />
+        <div class="err">主催団体の名前を入れてください</div></div>
+      <div class="row">
+        <div class="f" id="w-org_type"><label for="org_type">団体の種類<span class="req">必須</span></label>
+          <select id="org_type"><option value="">選んでください</option><option value="federation">連盟・協会</option><option value="dojo">道場・会派</option>
+            <option value="committee">大会実行委員会</option><option value="school">学校・部活動</option><option value="other">その他</option></select>
+          <div class="err">団体の種類を選んでください</div></div>
+        <div class="f" id="w-org_contact"><label for="org_contact">団体のホームページや公開の連絡先<span class="opt">任意</span></label>
+          <input type="text" id="org_contact" maxlength="200" placeholder="例：https://〇〇.jp" />
+          <div class="hint">主催者であることの確認に使います</div></div>
+      </div>
+
+      <h3>ご担当者</h3>
+      <div class="f" id="w-person_name"><label for="person_name">お名前<span class="req">必須</span></label>
+        <input type="text" id="person_name" maxlength="60" autocomplete="name" placeholder="例：山田 一郎" />
+        <div class="err">お名前を入れてください</div></div>
+      <div class="row">
+        <div class="f" id="w-email"><label for="email">メールアドレス<span class="req">必須</span></label>
+          <input type="email" id="email" maxlength="200" autocomplete="email" placeholder="例：jimukyoku@〇〇.jp" />
+          <div class="hint">このアドレスが管理画面のログイン用になります</div>
+          <div class="err">メールアドレスを正しく入れてください</div></div>
+        <div class="f" id="w-phone"><label for="phone">電話番号<span class="req">必須</span></label>
+          <input type="tel" id="phone" maxlength="20" autocomplete="tel" placeholder="例：090-1234-5678" />
+          <div class="err">電話番号を入れてください</div></div>
+      </div>
+
+      <h3>大会</h3>
+      <div class="f" id="w-t_name"><label for="t_name">大会名<span class="req">必須</span></label>
+        <input type="text" id="t_name" maxlength="100" placeholder="例：第1回 〇〇市空手道選手権大会" />
+        <div class="err">大会名を入れてください</div></div>
+      <div class="row">
+        <div class="f" id="w-t_date"><label for="t_date">開催予定日<span class="opt">任意</span></label>
+          <input type="text" id="t_date" maxlength="40" placeholder="例：2027年3月14日、3月ごろ" /></div>
+        <div class="f" id="w-t_venue"><label for="t_venue">会場<span class="opt">任意</span></label>
+          <input type="text" id="t_venue" maxlength="100" placeholder="例：〇〇市総合体育館" /></div>
+      </div>
+      <div class="f" id="w-t_players" style="max-width:320px"><label for="t_players">見込みの選手数<span class="opt">任意</span></label>
+        <input type="text" id="t_players" maxlength="20" placeholder="例：300名" /></div>
+      <div class="f"><span class="lbl">使いたい機能<span class="opt">任意・いくつでも</span></span>
+        <div class="checks">
+          <label class="ck"><input type="checkbox" name="feat" value="entry" checked /><span>選手の申込受付<small>QR とスマートフォンで申込</small></span></label>
+          <label class="ck"><input type="checkbox" name="feat" value="bracket" /><span>トーナメント表の作成<small>ブロック分け・シード</small></span></label>
+          <label class="ck"><input type="checkbox" name="feat" value="timer" /><span>試合タイマー・得点表示<small>各コートのパソコンで</small></span></label>
+          <label class="ck"><input type="checkbox" name="feat" value="live" /><span>試合速報<small>トーナメント表で保護者へ</small></span></label>
+          <label class="ck"><input type="checkbox" name="feat" value="video" /><span>試合動画<small>撮影と保護者への配信</small></span></label>
+        </div></div>
+
+      <h3>ご質問など</h3>
+      <div class="f"><label for="message">ご質問・ご要望<span class="opt">任意</span></label>
+        <textarea id="message" maxlength="2000" placeholder="例：2会場で行います／道場からのまとめての申込も使いたい など"></textarea></div>
+      <div class="hp" aria-hidden="true"><label for="website">ホームページ</label><input type="text" id="website" tabindex="-1" autocomplete="off" /></div>
+
+      <div class="f" id="w-consent"><label class="ck" style="font-weight:600"><input type="checkbox" id="consent" />
+        <span>入力した内容を、Karate Win のご利用の確認と、ご案内の連絡のために使うことに同意します。<small>運営：株式会社ローコードテック</small></span></label>
+        <div class="err">同意のチェックを入れてください</div></div>
+      <div id="send-msg"></div>
+      <button type="submit" class="submit" id="send">この内容で申し込む</button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <nav><a href="/">Karate Win とは</a><a href="/organizer">主催者の方へ</a><a href="/parents">保護者の方へ</a><a href="/apply">大会での利用申込</a></nav>
+  Karate Win ／ 運営：株式会社ローコードテック
+</footer>
+
+<script>
+'use strict';
+const CFG = { URL: 'https://ocxyycuasswuztjkbwuf.supabase.co', KEY: 'sb_publishable_fmCxA2UUUZtWdxwBhvhS5w_Z29KVTNp' };
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const MSG = {
+  too_many: '短い時間に何度も送られたため、受け付けられませんでした。しばらくしてから、もう一度お試しください。',
+  bad_input: '入力の形が正しくない項目があります。メールアドレスや電話番号を確かめてください。',
+  required: '必須の項目が入っていません。', consent: '同意のチェックを入れてください。',
+  network: '通信できませんでした。電波の状態を確かめて、もう一度お試しください。',
+  server: 'エラーが発生しました。少し時間をおいて、もう一度お試しください。'
+};
+const REQ = ['org_name', 'org_type', 'person_name', 'email', 'phone', 't_name'];
+$('f').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const v = (id) => $(id).value.trim();
+  const bad = {};
+  REQ.forEach((k) => { if (!v(k)) bad[k] = 1; });
+  if (v('email') && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))) bad.email = 1;
+  if (v('phone') && v('phone').normalize('NFKC').replace(/[^0-9]/g, '').length < 9) bad.phone = 1;
+  if (!$('consent').checked) bad.consent = 1;
+  [...REQ, 'consent'].forEach((k) => $('w-' + k).classList.toggle('bad', !!bad[k]));
+  const first = Object.keys(bad)[0];
+  if (first) { $('w-' + first).scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+  const p = { org_name: v('org_name'), org_type: v('org_type'), org_contact: v('org_contact'), person_name: v('person_name'), email: v('email'),
+    phone: v('phone'), t_name: v('t_name'), t_date: v('t_date'), t_venue: v('t_venue'), t_players: v('t_players'), message: v('message'),
+    features: [...document.querySelectorAll('input[name=feat]:checked')].map((x) => x.value), consent: true, website: $('website').value };
+  $('send').disabled = true; $('send').textContent = '送信中…'; $('send-msg').innerHTML = '';
+  let r;
+  try {
+    const res = await fetch(CFG.URL + '/rest/v1/rpc/kw_org_apply', { method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: CFG.KEY }, body: JSON.stringify({ p }) });
+    r = await res.json().catch(() => null);
+    if (!res.ok || !r) r = { ok: false, code: 'server' };
+  } catch (e) { r = { ok: false, code: 'network' }; }
+  if (!r.ok) {
+    $('send').disabled = false; $('send').textContent = 'この内容で申し込む';
+    $('send-msg').innerHTML = `<div class="msg err">${esc(MSG[r.code] || MSG.server)}</div>`; return;
+  }
+  $('form-area').innerHTML = `<div class="done"><h2>お申し込みを受け付けました</h2>
+    <p style="margin:0 4px 10px">${esc(p.person_name)} 様、お申し込みありがとうございます。</p>
+    <p style="margin:0 4px 10px;color:var(--txt2)">Karate Win 運営が内容を確かめ、${esc(p.email)} あてにご連絡します。確認のため、${esc(p.phone)} にお電話することがあります。</p>
+    <p style="margin:0 4px;color:var(--txt2)">それまでの間、大会の登録の流れを <a href="/organizer">主催者の方へ</a> のページでご覧いただけます。</p></div>`;
+  document.getElementById('form-area').scrollIntoView({ block: 'start' });
+});
+</script>
+</body>
+</html>
