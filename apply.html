@@ -4,10 +4,11 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Karate Win｜大会での利用申込</title>
-<meta name="description" content="Karate Win を大会で使いたい主催者・大会事務局の方の申込フォームです。内容を確かめたうえで、運営から管理画面のご案内をお送りします。" />
+<meta name="description" content="Karate Win を大会で使いたい主催者・大会事務局の方の申込フォームです。内容を確かめたうえで、運営から招待メールをお送りします。" />
 <link rel="canonical" href="https://www.karatewin.com/apply" />
 <link rel="stylesheet" href="/assets/site.css" />
-<!-- karatewin-home apply.html v1.0 (2026-12-09): 主催者からの利用申込フォーム。送信先は Supabase の関数 kw_org_apply（kw_org_apply_v1.sql）。 -->
+<!-- karatewin-home apply.html v1.1 (2026-12-09): 流れの3番目を招待メールに変更。
+     v1.0 (2026-12-09): 主催者からの利用申込フォーム。送信先は Supabase の関数 kw_org_apply（kw_org_apply_v1.sql）。 -->
 <style>
   .form{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:18px}
   .form h3{font-size:19px;font-weight:900;margin:6px 0 14px;padding-bottom:6px;border-bottom:2px solid var(--line)}
@@ -49,7 +50,7 @@
 <div class="hero"><div class="hero-in">
   <span class="tag">大会の主催者・事務局の方へ</span>
   <h1>大会での利用申込</h1>
-  <p>Karate Win を大会で使いたい方は、このフォームからお申し込みください。<br>内容を確かめたうえで、運営から管理画面のご案内をお送りします。</p>
+  <p>Karate Win を大会で使いたい方は、このフォームからお申し込みください。<br>内容を確かめたうえで、運営から招待メールをお送りします。</p>
 </div></div>
 
 <main>
@@ -58,7 +59,7 @@
     <ol class="flow">
       <li><b>このフォームで申し込む</b><span>主催団体・ご担当者・大会の内容をお知らせください。</span></li>
       <li><b>運営が、主催者であることを確かめる</b><span>主催団体の公開されている連絡先などで確かめます。確認のため、お電話することがあります。</span></li>
-      <li><b>管理画面のご案内が届く</b><span>管理画面の URL とログイン用のメールアドレスをお送りします。初回のパスワードは、メールとは別の方法でお知らせします。</span></li>
+      <li><b>招待メールが届く</b><span>メールのボタンを押して、ご自身でパスワードを決めると、大会設定の画面が開きます。差出人は KarateWin（info@low-code-tech.com）です。</span></li>
       <li><b>大会を登録して、選手申込を受け付ける</b><span>手順は <a href="/organizer">主催者の方へ</a> のページで、画面の見本つきでご案内しています。</span></li>
     </ol>
   </section>
@@ -175,7 +176,7 @@ $('f').addEventListener('submit', async (ev) => {
   }
   $('form-area').innerHTML = `<div class="done"><h2>お申し込みを受け付けました</h2>
     <p style="margin:0 4px 10px">${esc(p.person_name)} 様、お申し込みありがとうございます。</p>
-    <p style="margin:0 4px 10px;color:var(--txt2)">Karate Win 運営が内容を確かめ、${esc(p.email)} あてにご連絡します。確認のため、${esc(p.phone)} にお電話することがあります。</p>
+    <p style="margin:0 4px 10px;color:var(--txt2)">Karate Win 運営が内容を確かめ、${esc(p.email)} あてに招待メールをお送りします。確認のため、${esc(p.phone)} にお電話することがあります。</p>
     <p style="margin:0 4px;color:var(--txt2)">それまでの間、大会の登録の流れを <a href="/organizer">主催者の方へ</a> のページでご覧いただけます。</p></div>`;
   document.getElementById('form-area').scrollIntoView({ block: 'start' });
 });
