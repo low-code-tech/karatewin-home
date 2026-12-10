@@ -7,7 +7,8 @@
 <meta name="description" content="空手道大会の事務局のお仕事のうち、選手募集から大会後の結果のまとめまでを、Karate Win がいっしょに引き受けます。選手のスマホ申込、トーナメント編成、進行表、得点表示タイマー、試合速報、試合動画まで。" />
 <link rel="canonical" href="https://www.karatewin.com/" />
 <link rel="stylesheet" href="/assets/site.css" />
-<!-- karatewin-home index.html v3.2 (2026-12-10): 準備の1・2（役員会・事前準備）を外し、選手募集以降の6つのサポートに。事務局のお仕事の全体像を文章で示す。実際の画面に編成・進行表・得点表示・試合速報・試合動画を追加。
+<!-- karatewin-home index.html v3.3 (2026-12-11): ヒーロー文言（表彰→試合速報発信）、得点表示に選手名、SMSのスマホ→試合動画のスマホ。編成サポートに印刷用PDF、画面説明の文言修正、動画にスロー・コマ送り。
+     v3.2 (2026-12-10): 準備の1・2（役員会・事前準備）を外し、選手募集以降の6つのサポートに。事務局のお仕事の全体像を文章で示す。実際の画面に編成・進行表・得点表示・試合速報・試合動画を追加。
      v3.1 (2026-12-10): 機能を選んで使う案内をやめ、すべての機能をセットで使う書き方に変更。
      v3.0 (2026-12-10): 大会事務局（主催者）向けの宣伝ページに作り替え。
      事務局のお仕事（選手募集以降の6つ）と Karate Win のサポートを、イラストつきの流れで見せ、利用申込（/apply）へつなぐ。保護者向けの入口は残す。
@@ -143,34 +144,45 @@
   <div>
     <span class="tag">空手道大会の事務局のみなさまへ</span>
     <h1>大会事務局の<em>大仕事</em>を、<br class="pc">Karate Win がいっしょに引き受けます。</h1>
-    <p>選手募集から、トーナメント編成、進行表、当日の試合運営、表彰、そして大会後の結果のまとめまで。<br>空手道の大会に合わせて作った仕組みで、大会事務局のみなさまの忙しさを少しでも軽くします。</p>
+    <p>選手募集から、トーナメント編成、進行表、当日の試合運営、試合速報発信、そして大会後の結果のまとめまで。<br>空手道の大会に合わせて作った仕組みで、大会事務局のみなさまの忙しさを少しでも軽くします。</p>
     <div class="cta"><a class="p" href="/apply">大会での利用を申し込む</a><a class="s" href="#tasks">サポートの中身を見る</a></div>
     <p class="mini">お子さまの選手登録は <a href="/parents">保護者の方へ</a> をご覧ください。</p>
   </div>
   <!-- ヒーローのイラスト：得点表示・トーナメント表・スマホ -->
-  <svg class="art" viewBox="0 0 470 380" role="img" aria-label="得点表示の画面、トーナメント表、スマートフォンのイラスト">
+  <svg class="art" viewBox="0 0 470 450" role="img" aria-label="選手名の入った得点表示、トーナメント表、試合動画を見るスマートフォンのイラスト">
     <rect x="10" y="40" width="300" height="196" rx="16" fill="#1b2d52" stroke="#4a5d86" stroke-width="3"/>
     <rect x="26" y="56" width="130" height="164" rx="10" fill="#c01f2f"/><rect x="164" y="56" width="130" height="164" rx="10" fill="#0b57d0"/>
-    <text x="91" y="92" font-size="18" font-weight="900" fill="#fff" text-anchor="middle" font-family="sans-serif">赤</text>
-    <text x="229" y="92" font-size="18" font-weight="900" fill="#fff" text-anchor="middle" font-family="sans-serif">青</text>
-    <text x="91" y="176" font-size="72" font-weight="900" fill="#fff" text-anchor="middle" font-family="sans-serif">3</text>
-    <text x="229" y="176" font-size="72" font-weight="900" fill="#fff" text-anchor="middle" font-family="sans-serif">1</text>
+    <rect x="33" y="66" width="116" height="44" rx="4" fill="#0a0e1a" opacity=".9"/><text x="91" y="79" font-size="9" fill="#d5dcea" text-anchor="middle" font-family="sans-serif">やまもと はると</text><text x="91" y="96" font-size="16" font-weight="900" fill="#fff" text-anchor="middle" font-family="sans-serif">山本 陽翔</text><text x="91" y="106" font-size="8.5" fill="#d5dcea" text-anchor="middle" font-family="sans-serif">見本空手道場</text>
+    <rect x="171" y="66" width="116" height="44" rx="4" fill="#0a0e1a" opacity=".9"/><text x="229" y="79" font-size="9" fill="#d5dcea" text-anchor="middle" font-family="sans-serif">たなか れん</text><text x="229" y="96" font-size="16" font-weight="900" fill="#fff" text-anchor="middle" font-family="sans-serif">田中 蓮</text><text x="229" y="106" font-size="8.5" fill="#d5dcea" text-anchor="middle" font-family="sans-serif">さくら道場</text>
+    <text x="91" y="192" font-size="72" font-weight="900" fill="#fff" text-anchor="middle" font-family="sans-serif">3</text>
+    <text x="229" y="192" font-size="72" font-weight="900" fill="#fff" text-anchor="middle" font-family="sans-serif">1</text>
     <rect x="110" y="18" width="100" height="40" rx="10" fill="#f3cf6b"/><text x="160" y="47" font-size="26" font-weight="900" fill="#0f1f3d" text-anchor="middle" font-family="sans-serif">1:30</text>
     <rect x="120" y="236" width="80" height="16" fill="#4a5d86"/><rect x="90" y="250" width="140" height="10" rx="5" fill="#4a5d86"/>
-    <g transform="translate(262 200)">
+    <g transform="translate(110 272)">
       <rect width="190" height="170" rx="14" fill="#fff" stroke="#d3d9e3" stroke-width="2"/>
       <g stroke="#7d8798" stroke-width="3" fill="none"><path d="M16 26h40v28H16M16 82h40v28H16M56 40h40v56H56M96 68h40"/><path d="M16 138h40"/></g>
       <path d="M16 26h40v14h40v28h40" stroke="#c0365a" stroke-width="5" fill="none"/>
       <circle cx="158" cy="68" r="16" fill="#f3cf6b"/><path d="M151 64h14v4a7 7 0 0 1-14 0zM155 75h6v5h-6z" fill="#8a4f00"/>
       <text x="95" y="160" font-size="13" font-weight="800" fill="#56607a" text-anchor="middle" font-family="sans-serif">勝ち上がりを自動で表示</text>
     </g>
-    <g transform="translate(382 52)">
-      <rect width="80" height="150" rx="14" fill="#0f1f3d"/><rect x="7" y="16" width="66" height="112" rx="4" fill="#fff"/>
-      <rect x="13" y="24" width="54" height="10" rx="2" fill="#0b57d0"/><rect x="13" y="40" width="54" height="6" fill="#d3d9e3"/><rect x="13" y="51" width="40" height="6" fill="#d3d9e3"/>
-      <rect x="13" y="66" width="54" height="22" rx="4" fill="#e7f6f2"/><path d="m22 77 6 6 12-12" stroke="#0d7a6a" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <rect x="13" y="100" width="54" height="16" rx="4" fill="#0d7a6a"/><circle cx="40" cy="139" r="5" fill="#fff"/>
+    <g transform="translate(318 18)">
+      <rect width="146" height="300" rx="20" fill="#26385e" stroke="#6b7fa8" stroke-width="3"/><rect x="8" y="22" width="130" height="256" rx="6" fill="#fff"/>
+      <rect x="52" y="9" width="42" height="5" rx="2.5" fill="#4a5d86"/>
+      <!-- 動画 -->
+      <rect x="8" y="22" width="130" height="104" fill="#e8e3da"/><rect x="8" y="22" width="130" height="34" fill="#cfc6b6"/>
+      <path d="M8 96 L138 92 V126 H8z" fill="#1e5bb8"/><path d="M8 96 L138 92" stroke="#fff" stroke-width="1.5" opacity=".7"/>
+      <g transform="translate(46 52)"><circle r="8" fill="#2a2a2a"/><rect x="-9" y="8" width="18" height="26" rx="5" fill="#fff"/><rect x="-9" y="20" width="18" height="3.5" fill="#c01f2f"/><path d="M9 14 L24 20" stroke="#fff" stroke-width="6" stroke-linecap="round"/><rect x="-8" y="32" width="6" height="22" rx="3" fill="#fff"/><rect x="2" y="32" width="6" height="22" rx="3" fill="#fff" transform="rotate(-14 5 32)"/></g>
+      <g transform="translate(100 52)"><circle r="8" fill="#2a2a2a"/><rect x="-9" y="8" width="18" height="26" rx="5" fill="#fff"/><rect x="-9" y="20" width="18" height="3.5" fill="#0b57d0"/><path d="M-9 14 L-22 22" stroke="#fff" stroke-width="6" stroke-linecap="round"/><rect x="-8" y="32" width="6" height="22" rx="3" fill="#fff" transform="rotate(12 -5 32)"/><rect x="2" y="32" width="6" height="22" rx="3" fill="#fff"/></g>
+      <circle cx="118" cy="110" r="11" fill="rgba(0,0,0,.55)"/><path d="M114 104 L124 110 L114 116z" fill="#fff"/>
+      <!-- 結果 -->
+      <text x="73" y="148" font-size="13" font-weight="900" fill="#c01f2f" text-anchor="middle" font-family="sans-serif">山本 陽翔の勝ち</text>
+      <text x="73" y="170" font-size="12.5" font-weight="900" text-anchor="middle" font-family="sans-serif"><tspan fill="#c01f2f">山本 7</tspan><tspan fill="#141a26"> − </tspan><tspan fill="#0b57d0">1 田中</tspan></text>
+      <rect x="18" y="184" width="110" height="40" rx="6" fill="#f2d3ef"/>
+      <text x="73" y="200" font-size="10.5" font-weight="800" fill="#4a2448" text-anchor="middle" font-family="sans-serif">スローモーション</text>
+      <text x="73" y="215" font-size="10.5" font-weight="800" fill="#4a2448" text-anchor="middle" font-family="sans-serif">再生も可</text>
+      <rect x="18" y="236" width="110" height="26" rx="6" fill="#0f1f3d"/><text x="73" y="253" font-size="10.5" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">マイページに保存</text>
+      <circle cx="73" cy="289" r="5" fill="#4a5d86"/>
     </g>
-    <circle cx="384" cy="40" r="22" fill="#f3cf6b"/><text x="384" y="47" font-size="18" font-weight="900" fill="#0f1f3d" text-anchor="middle" font-family="sans-serif">SMS</text>
   </svg>
 </div></div>
 
@@ -210,7 +222,7 @@
       <div class="ic"><svg><use href="#i-bracket"/></svg><i>3</i></div>
       <div class="job"><span class="lab">事務局のお仕事</span><h3>トーナメント編成・進行表・当日パンフレット</h3><p>クラスごとのブロック分け、シード、同じ道場の対戦を避ける配置、コート割り、進行表、当日配るパンフレットの作成と印刷。</p></div>
       <div class="arrow"><svg><use href="#i-arrow"/></svg></div>
-      <div class="sup"><span class="lab">Karate Win のサポート</span><h3>トーナメント編成・進行表作成の AI サポート</h3><p>集まった申込から、ブロック分け・シード・同じ道場の対戦を避ける初期配置までを自動で作成。画面で選手を動かして仕上げ、ゼッケン・コート割り・進行表につなげます。</p></div>
+      <div class="sup"><span class="lab">Karate Win のサポート</span><h3>トーナメント編成・進行表作成の AI サポート</h3><ul><li>集まった申込から、ブロック分け・シード・同じ道場の対戦を避ける初期配置までを自動で作成。画面で選手を動かして仕上げ、ゼッケン・コート割り・進行表につなげます。</li><li>印刷用のトーナメント表、進行表などの PDF を作成します。</li></ul></div>
     </div>
 
     <div class="phase"><b>当日</b><span>大会の日</span></div>
@@ -247,14 +259,14 @@
     </div>
     <h3 class="sgh">トーナメント編成・進行表</h3>
     <div class="shots two">
-      <figure><img src="images/lp-bracket.jpg" alt="トーナメント編成の画面イメージ" loading="lazy" width="1200"><figcaption>トーナメント編成<small>同じ道場の1回戦を避けて自動で配置。つかんで動かして仕上げ</small></figcaption></figure>
-      <figure><img src="images/lp-schedule.jpg" alt="試合進行表の画面イメージ" loading="lazy" width="1200"><figcaption>試合進行表<small>コートごとの時刻を自動で計算。そのまま印刷・タイマーへ</small></figcaption></figure>
+      <figure><img src="images/lp-bracket.jpg" alt="トーナメント編成の画面イメージ" loading="lazy" width="1200"><figcaption>トーナメント編成<small>同じ道場の1回戦を避けて自動で配置。選手の枠をつかんで動かして仕上げ</small></figcaption></figure>
+      <figure><img src="images/lp-schedule.jpg" alt="試合進行表の画面イメージ" loading="lazy" width="1200"><figcaption>試合進行表<small>コートごとの時刻を自動で計算。試合ブロックの枠をつかんで動かして仕上げ</small></figcaption></figure>
     </div>
     <h3 class="sgh">試合当日・大会後</h3>
     <div class="shots">
       <figure><img class="tv" src="images/lp-timer.jpg" alt="得点表示タイマーのイメージ" loading="lazy" width="1280"><figcaption>得点表示タイマー<small>大きく見やすい表示。試合結果はそのまま記録</small></figcaption></figure>
       <figure><img class="ph" src="images/lp-live.jpg" alt="試合速報のトーナメント表のイメージ" loading="lazy" width="390"><figcaption>試合速報（トーナメント表）<small>勝ち上がりがスマホで見られます</small></figcaption></figure>
-      <figure><img class="ph" src="images/lp-video.jpg" alt="試合動画の画面イメージ" loading="lazy" width="390"><figcaption>試合動画<small>わが子の試合をマイページで見返せます</small></figcaption></figure>
+      <figure><img class="ph" src="images/lp-video.jpg" alt="試合動画の画面イメージ" loading="lazy" width="390"><figcaption>試合動画<small>わが子の試合をマイページで見返せます<br>※試合分析用に、スローモーション再生やコマ送りの機能もあります</small></figcaption></figure>
     </div>
     <p class="note">使い方は <a href="/organizer">主催者の方へ</a> のページで、画面の見本つきでご案内しています。</p>
   </section>
