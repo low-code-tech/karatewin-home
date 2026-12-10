@@ -3,27 +3,135 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Karate Win｜空手の大会を、申込から試合速報・試合動画まで</title>
-<meta name="description" content="Karate Win は、空手道大会の申込受付・試合タイマーと得点表示・トーナメント表の試合速報・試合動画をつなぐ大会運営サービスです。" />
+<title>Karate Win｜空手道大会の事務局を、選手募集からいっしょにサポート</title>
+<meta name="description" content="空手道大会の事務局のお仕事のうち、選手募集から大会後の結果のまとめまでを、Karate Win がいっしょに引き受けます。選手のスマホ申込、トーナメント編成、進行表、得点表示タイマー、試合速報、試合動画まで。" />
 <link rel="canonical" href="https://www.karatewin.com/" />
 <link rel="stylesheet" href="/assets/site.css" />
-<!-- karatewin-home index.html v2.1 (2026-12-09): 大会で使いたい主催者向けに「利用申込」（/apply）への導線を追加。
-     v2.0 (2026-12-09): トップを「Karate Win とは」に変更。保護者向けの手順は /parents、主催者向けは /organizer へ。 -->
+<!-- karatewin-home index.html v3.2 (2026-12-10): 準備の1・2（役員会・事前準備）を外し、選手募集以降の6つのサポートに。事務局のお仕事の全体像を文章で示す。実際の画面に編成・進行表・得点表示・試合速報・試合動画を追加。
+     v3.1 (2026-12-10): 機能を選んで使う案内をやめ、すべての機能をセットで使う書き方に変更。
+     v3.0 (2026-12-10): 大会事務局（主催者）向けの宣伝ページに作り替え。
+     事務局のお仕事（選手募集以降の6つ）と Karate Win のサポートを、イラストつきの流れで見せ、利用申込（/apply）へつなぐ。保護者向けの入口は残す。
+     v2.1 (2026-12-09): 利用申込（/apply）への導線を追加。v2.0: トップを「Karate Win とは」に変更。 -->
 <style>
-  .hero{padding:40px 20px 52px}
-  .hero h1{font-size:34px}
-  .hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-  .hero .cta a{display:inline-block;text-decoration:none;font-weight:900;font-size:17px;padding:12px 22px;border-radius:12px}
+  :root{--pink:#c0365a;--pinkbg:#fff0f3;--teal:#0d7a6a;--tealbg:#e7f6f2}
+  /* ヒーロー */
+  .hero{padding:44px 20px 56px;position:relative;overflow:hidden}
+  .hero-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;align-items:center}
+  .hero h1{font-size:34px;line-height:1.35;margin-bottom:16px}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero p{font-size:18px}
+  .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+  .hero .cta a{display:inline-block;text-decoration:none;font-weight:900;font-size:17px;padding:14px 24px;border-radius:12px}
   .cta .p{background:var(--gold);color:var(--navy)}
   .cta .s{border:2px solid #fff;color:#fff}
-  .live{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+  .hero .art{width:100%;max-width:470px;justify-self:center}
+  .hero .mini{margin-top:14px;font-size:15px;color:#b9c5dc}
+  .hero .mini a{color:#fff}
+  /* 共感 */
+  .pain{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:6px}
+  .pain div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:700;color:var(--txt2);font-size:16px;position:relative;padding-left:44px}
+  .pain div::before{content:"！";position:absolute;left:12px;top:13px;width:22px;height:22px;border-radius:50%;background:var(--pinkbg);color:var(--pink);font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .bigq{text-align:center;font-size:26px;font-weight:900;line-height:1.5;margin:26px 0 6px;color:var(--navy)}
+  .bigq span{background:linear-gradient(transparent 62%,#ffe08a 62%)}
+  /* 事務局のお仕事とサポート */
+  .phase{display:flex;align-items:center;gap:12px;margin:30px 4px 12px}
+  .phase b{display:inline-block;background:var(--navy);color:#fff;font-size:17px;font-weight:900;padding:5px 18px;border-radius:100px}
+  .phase span{color:var(--txt3);font-weight:700;font-size:15px}
+  .phase::after{content:"";flex:1;height:2px;background:var(--line)}
+  .task{display:grid;grid-template-columns:92px minmax(0,1fr) 46px minmax(0,1fr);gap:14px;align-items:stretch;margin-bottom:14px}
+  .task .ic{background:#fff;border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px}
+  .task .ic svg{width:64px;height:64px}
+  .task .ic i{font-style:normal;font-weight:900;color:var(--navy);font-size:15px;margin-top:2px}
+  .task .job,.task .sup{border-radius:16px;padding:16px 18px}
+  .task .job{background:var(--pinkbg);border:1px solid #f2c3cf}
+  .task .sup{background:var(--tealbg);border:1px solid #a9ddd2}
+  .task .lab{display:inline-block;font-size:13px;font-weight:900;padding:1px 10px;border-radius:100px;margin-bottom:6px}
+  .task .job .lab{background:#fff;color:var(--pink);border:1px solid #f2c3cf}
+  .task .sup .lab{background:#fff;color:var(--teal);border:1px solid #a9ddd2}
+  .task h3{font-size:19px;font-weight:900;line-height:1.45;margin-bottom:4px}
+  .task p,.task li{font-size:15.5px;color:var(--txt2);line-height:1.7}
+  .task ul{margin:2px 0 0 1.2em}
+  .task .arrow{display:flex;align-items:center;justify-content:center}
+  .task .arrow svg{width:40px;height:40px}
+  .colhead{display:grid;grid-template-columns:92px minmax(0,1fr) 46px minmax(0,1fr);gap:14px;margin:4px 0 6px}
+  .colhead div{text-align:center;font-weight:900;font-size:17px;padding:8px;border-radius:12px}
+  .colhead .h1{background:var(--pink);color:#fff}
+  .colhead .h2{background:var(--teal);color:#fff}
+  /* 画面の見本 */
+  .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .shots figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+  .shots img{display:block;width:100%;height:190px;object-fit:cover;object-position:top left;border-radius:8px;border:1px solid var(--line)}
+  .shots figcaption{font-weight:800;margin-top:8px;font-size:16px}
+  .shots.two{grid-template-columns:1fr 1fr}.shots.two img{height:270px}
+  .shots img.ph{height:320px;object-fit:contain;object-position:center;background:#e9edf4}
+  .shots img.tv{height:320px;object-fit:contain;object-position:center;background:#0a0e1a}
+  .sgh{font-size:17px;font-weight:900;margin:22px 0 10px;color:var(--navy,#0f1f3d)}
+  .shots figcaption small{display:block;font-weight:600;color:var(--txt3);font-size:14px}
+  /* 比較 */
+  .cmp{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:16px}
+  .cmp th,.cmp td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .cmp thead th{background:#eef1f6;font-weight:900}
+  .cmp thead th.kw{background:var(--teal);color:#fff}
+  .cmp td.kw{background:#f3fbf9;font-weight:700;color:#0b4d43}
+  .cmp tr:last-child td{border-bottom:none}
+  .cmp td:first-child{font-weight:800;white-space:nowrap}
+  /* 保護者 */
+  .live{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:24px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
   .live h3{font-size:21px;font-weight:900;margin-bottom:8px}
   .live p{color:var(--txt2)}
   .live p + p{margin-top:8px}
-  @media (max-width:760px){.hero h1{font-size:24px}.live{grid-template-columns:1fr}#contact .box{grid-template-columns:1fr!important}}
+  .live .shot img{max-width:260px}
+  /* 導入の流れ */
+  .steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:s}
+  .steps4 div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;position:relative;counter-increment:s}
+  .steps4 div::before{content:counter(s);display:flex;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-weight:900;align-items:center;justify-content:center;margin-bottom:8px}
+  .steps4 b{display:block;font-size:17px;margin-bottom:4px}
+  .steps4 span{color:var(--txt2);font-size:15px}
+  /* 最後の呼びかけ */
+  .final{background:var(--navy);color:#fff;border-radius:20px;padding:34px 28px;text-align:center}
+  .final h2{border:none;padding:0;margin:0 0 10px;color:#fff;font-size:27px}
+  .final p{color:#dbe3f2;font-size:17px}
+  .final a.btn{display:inline-block;margin-top:20px;background:var(--gold);color:var(--navy);text-decoration:none;font-weight:900;font-size:20px;padding:16px 34px;border-radius:14px}
+  .final .sub{margin-top:12px;font-size:15px}
+  .final .sub a{color:#fff}
+  .parent-note{background:#fff;border:1px dashed var(--line2);border-radius:14px;padding:14px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .parent-note b{font-size:16px}
+  @media (max-width:900px){
+    .hero-in{grid-template-columns:1fr}.hero .art{max-width:380px}
+    .pain{grid-template-columns:1fr 1fr}
+    .task,.colhead{grid-template-columns:64px minmax(0,1fr)}
+    .task .ic svg{width:44px;height:44px}
+    .task .arrow{grid-column:2;justify-content:flex-start;height:26px}
+    .task .arrow svg{transform:rotate(90deg);width:28px;height:28px}
+    .task .sup{grid-column:2}
+    .colhead{display:none}
+    .shots,.steps4{grid-template-columns:1fr 1fr}
+    .live{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    .hero h1{font-size:26px}.hero h1 br.pc{display:none}.bigq{font-size:21px}
+    .pain,.shots,.shots.two,.steps4{grid-template-columns:1fr}
+    .shots.two img{height:auto}
+    .cmp td:first-child{white-space:normal}
+  }
 </style>
 </head>
 <body>
+<!-- イラスト部品（このページで使い回す） -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-meeting" viewBox="0 0 64 64"><rect x="10" y="30" width="44" height="8" rx="3" fill="#8a4f00"/><rect x="14" y="38" width="4" height="14" fill="#8a4f00"/><rect x="46" y="38" width="4" height="14" fill="#8a4f00"/><circle cx="18" cy="16" r="6" fill="#0f1f3d"/><path d="M9 30c0-6 4-9 9-9s9 3 9 9z" fill="#0f1f3d"/><circle cx="46" cy="16" r="6" fill="#0b57d0"/><path d="M37 30c0-6 4-9 9-9s9 3 9 9z" fill="#0b57d0"/><circle cx="32" cy="12" r="6" fill="#c0365a"/><path d="M23 26c0-6 4-9 9-9s9 3 9 9z" fill="#c0365a"/><rect x="26" y="27" width="12" height="4" rx="1" fill="#fff"/></symbol>
+    <symbol id="i-venue" viewBox="0 0 64 64"><path d="M6 26 32 10l26 16v4H6z" fill="#0f1f3d"/><rect x="10" y="30" width="44" height="24" fill="#d3d9e3"/><rect x="28" y="38" width="8" height="16" fill="#0f1f3d"/><rect x="14" y="35" width="8" height="7" fill="#fff"/><rect x="42" y="35" width="8" height="7" fill="#fff"/><circle cx="50" cy="12" r="9" fill="#f3cf6b"/><path d="M50 7v5l3 2" stroke="#0f1f3d" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-pamph" viewBox="0 0 64 64"><rect x="12" y="6" width="34" height="48" rx="3" fill="#fff" stroke="#0f1f3d" stroke-width="3"/><rect x="17" y="12" width="24" height="5" fill="#c0365a"/><rect x="17" y="21" width="24" height="3" fill="#7d8798"/><rect x="17" y="27" width="18" height="3" fill="#7d8798"/><rect x="30" y="36" width="22" height="22" rx="2" fill="#fff" stroke="#0f1f3d" stroke-width="3"/><rect x="34" y="40" width="5" height="5" fill="#0f1f3d"/><rect x="43" y="40" width="5" height="5" fill="#0f1f3d"/><rect x="34" y="49" width="5" height="5" fill="#0f1f3d"/><rect x="42" y="48" width="3" height="3" fill="#0f1f3d"/><rect x="46" y="51" width="3" height="3" fill="#0f1f3d"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 64 64"><rect x="18" y="4" width="28" height="56" rx="6" fill="#0f1f3d"/><rect x="21" y="10" width="22" height="40" rx="2" fill="#fff"/><rect x="24" y="14" width="16" height="4" rx="1" fill="#0b57d0"/><rect x="24" y="21" width="16" height="3" fill="#d3d9e3"/><rect x="24" y="27" width="16" height="3" fill="#d3d9e3"/><rect x="24" y="40" width="16" height="6" rx="2" fill="#0d7a6a"/><circle cx="32" cy="55" r="2.5" fill="#fff"/><circle cx="50" cy="16" r="9" fill="#0d7a6a"/><path d="m45.5 16 3 3 6-6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bracket" viewBox="0 0 64 64"><g stroke="#0f1f3d" stroke-width="3" fill="none"><path d="M6 10h12v12H6M6 30h12V22M6 38h12v12H6M6 58h12V50M18 16h14v20H18M18 44h14V36M32 26h14"/></g><path d="M18 16h14v10h14" stroke="#c0365a" stroke-width="4" fill="none"/><circle cx="52" cy="26" r="9" fill="#f3cf6b"/><path d="M48 24h8v3a4 4 0 0 1-8 0zM50 31h4v3h-4z" fill="#8a4f00"/></symbol>
+    <symbol id="i-timer" viewBox="0 0 64 64"><rect x="4" y="12" width="56" height="38" rx="5" fill="#0f1f3d"/><rect x="8" y="16" width="22" height="30" rx="3" fill="#c01f2f"/><rect x="34" y="16" width="22" height="30" rx="3" fill="#0b57d0"/><text x="19" y="38" font-size="18" font-weight="900" fill="#fff" text-anchor="middle" font-family="sans-serif">3</text><text x="45" y="38" font-size="18" font-weight="900" fill="#fff" text-anchor="middle" font-family="sans-serif">1</text><rect x="22" y="2" width="20" height="9" rx="3" fill="#f3cf6b"/><text x="32" y="9.5" font-size="7.5" font-weight="900" fill="#0f1f3d" text-anchor="middle" font-family="sans-serif">1:30</text><rect x="28" y="50" width="8" height="8" fill="#0f1f3d"/></symbol>
+    <symbol id="i-podium" viewBox="0 0 64 64"><rect x="24" y="30" width="16" height="28" fill="#f3cf6b"/><rect x="6" y="38" width="18" height="20" fill="#d3d9e3"/><rect x="40" y="44" width="18" height="14" fill="#e0a87a"/><text x="32" y="48" font-size="12" font-weight="900" fill="#8a4f00" text-anchor="middle" font-family="sans-serif">1</text><circle cx="32" cy="18" r="9" fill="#f3cf6b" stroke="#8a4f00" stroke-width="2"/><path d="M27 4l5 6 5-6" stroke="#c0365a" stroke-width="3" fill="none"/><path d="m28 18 3 3 5-6" stroke="#8a4f00" stroke-width="2.5" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-report" viewBox="0 0 64 64"><rect x="8" y="6" width="40" height="52" rx="3" fill="#fff" stroke="#0f1f3d" stroke-width="3"/><rect x="14" y="36" width="6" height="14" fill="#0b57d0"/><rect x="23" y="28" width="6" height="22" fill="#0d7a6a"/><rect x="32" y="20" width="6" height="30" fill="#c0365a"/><rect x="14" y="12" width="26" height="4" fill="#7d8798"/><circle cx="50" cy="46" r="11" fill="#f3cf6b"/><path d="M44 46h12M50 40v12" stroke="#0f1f3d" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#0d7a6a"/><path d="M11 20h16m-6-7 7 7-7 7" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
 <header class="site-h"><div class="in">
   <a class="brand" href="/">KARATE WIN</a>
   <nav class="gnav" aria-label="サイト内">
@@ -32,82 +140,191 @@
 </div></header>
 
 <div class="hero"><div class="hero-in">
-  <span class="tag">空手道大会の運営サービス</span>
-  <h1>空手の大会を、申込から<br>試合速報・試合動画まで、ひとつに。</h1>
-  <p>Karate Win は、大会の申込受付、試合のタイマーと得点表示、トーナメント表の試合速報、試合動画をつなぐサービスです。<br>大会事務局の手間を減らし、保護者の方には、お子さまの試合をスマートフォンでお届けします。</p>
-  <div class="cta"><a class="p" href="/apply">大会で使いたい方（利用申込）</a><a class="s" href="/organizer">主催者向けの使い方</a><a class="s" href="/parents">選手を申し込む保護者の方へ</a></div>
+  <div>
+    <span class="tag">空手道大会の事務局のみなさまへ</span>
+    <h1>大会事務局の<em>大仕事</em>を、<br class="pc">Karate Win がいっしょに引き受けます。</h1>
+    <p>選手募集から、トーナメント編成、進行表、当日の試合運営、表彰、そして大会後の結果のまとめまで。<br>空手道の大会に合わせて作った仕組みで、大会事務局のみなさまの忙しさを少しでも軽くします。</p>
+    <div class="cta"><a class="p" href="/apply">大会での利用を申し込む</a><a class="s" href="#tasks">サポートの中身を見る</a></div>
+    <p class="mini">お子さまの選手登録は <a href="/parents">保護者の方へ</a> をご覧ください。</p>
+  </div>
+  <!-- ヒーローのイラスト：得点表示・トーナメント表・スマホ -->
+  <svg class="art" viewBox="0 0 470 380" role="img" aria-label="得点表示の画面、トーナメント表、スマートフォンのイラスト">
+    <rect x="10" y="40" width="300" height="196" rx="16" fill="#1b2d52" stroke="#4a5d86" stroke-width="3"/>
+    <rect x="26" y="56" width="130" height="164" rx="10" fill="#c01f2f"/><rect x="164" y="56" width="130" height="164" rx="10" fill="#0b57d0"/>
+    <text x="91" y="92" font-size="18" font-weight="900" fill="#fff" text-anchor="middle" font-family="sans-serif">赤</text>
+    <text x="229" y="92" font-size="18" font-weight="900" fill="#fff" text-anchor="middle" font-family="sans-serif">青</text>
+    <text x="91" y="176" font-size="72" font-weight="900" fill="#fff" text-anchor="middle" font-family="sans-serif">3</text>
+    <text x="229" y="176" font-size="72" font-weight="900" fill="#fff" text-anchor="middle" font-family="sans-serif">1</text>
+    <rect x="110" y="18" width="100" height="40" rx="10" fill="#f3cf6b"/><text x="160" y="47" font-size="26" font-weight="900" fill="#0f1f3d" text-anchor="middle" font-family="sans-serif">1:30</text>
+    <rect x="120" y="236" width="80" height="16" fill="#4a5d86"/><rect x="90" y="250" width="140" height="10" rx="5" fill="#4a5d86"/>
+    <g transform="translate(262 200)">
+      <rect width="190" height="170" rx="14" fill="#fff" stroke="#d3d9e3" stroke-width="2"/>
+      <g stroke="#7d8798" stroke-width="3" fill="none"><path d="M16 26h40v28H16M16 82h40v28H16M56 40h40v56H56M96 68h40"/><path d="M16 138h40"/></g>
+      <path d="M16 26h40v14h40v28h40" stroke="#c0365a" stroke-width="5" fill="none"/>
+      <circle cx="158" cy="68" r="16" fill="#f3cf6b"/><path d="M151 64h14v4a7 7 0 0 1-14 0zM155 75h6v5h-6z" fill="#8a4f00"/>
+      <text x="95" y="160" font-size="13" font-weight="800" fill="#56607a" text-anchor="middle" font-family="sans-serif">勝ち上がりを自動で表示</text>
+    </g>
+    <g transform="translate(382 52)">
+      <rect width="80" height="150" rx="14" fill="#0f1f3d"/><rect x="7" y="16" width="66" height="112" rx="4" fill="#fff"/>
+      <rect x="13" y="24" width="54" height="10" rx="2" fill="#0b57d0"/><rect x="13" y="40" width="54" height="6" fill="#d3d9e3"/><rect x="13" y="51" width="40" height="6" fill="#d3d9e3"/>
+      <rect x="13" y="66" width="54" height="22" rx="4" fill="#e7f6f2"/><path d="m22 77 6 6 12-12" stroke="#0d7a6a" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <rect x="13" y="100" width="54" height="16" rx="4" fill="#0d7a6a"/><circle cx="40" cy="139" r="5" fill="#fff"/>
+    </g>
+    <circle cx="384" cy="40" r="22" fill="#f3cf6b"/><text x="384" y="47" font-size="18" font-weight="900" fill="#0f1f3d" text-anchor="middle" font-family="sans-serif">SMS</text>
+  </svg>
 </div></div>
 
 <main>
-  <section id="doors">
-    <h2>はじめての方へ</h2>
-    <div class="doors">
-      <a class="door" href="/organizer"><span class="who">主催者・大会事務局</span><h3>大会の登録と申込受付</h3>
-        <p>パソコンで大会とクラスを登録すると、申込用の QR コードができます。届いた申込は画面で確認し、CSV で取り出せます。はじめての方は、まず利用申込をお送りください。</p><span class="go">手順を見る →</span></a>
-      <a class="door" href="/parents"><span class="who">保護者の方</span><h3>選手の登録（大会申込）</h3>
-        <p>パンフレットの QR コードを読み取り、携帯電話の SMS で確認して、選手を登録します。5分ほどで終わります。</p><span class="go">手順を見る →</span></a>
+  <section id="pain">
+    <h2>大会事務局は、こんなに大変</h2>
+    <p class="lead">ひとつの大会を開くまでに、事務局にはたくさんの仕事が集まります。こんな声を、よくお聞きします。</p>
+    <div class="pain">
+      <div>道場ごとに届く名簿の形がばらばらで、まとめるだけで何日もかかる</div>
+      <div>トーナメント表と進行表は、毎回ほぼ手作業。直しが出るたびに作り直し</div>
+      <div>当日は記録係やコート係への説明で手一杯。結果の集計が追いつかない</div>
+      <div>大会が終わっても、結果のまとめやスポンサーへの報告が残っている</div>
+    </div>
+    <div class="box" style="margin-top:18px;font-size:17px;line-height:2">大会事務局のお仕事は、試合計画を策定して役員会などで方針を決定するところから始まり、会場の手配、審判員への依頼、コート係などの学生サポーターの募集、選手募集、トーナメント編成、進行表の作成、パンフレットの印刷などの事前準備、試合当日の運営と試合後の報告まで、複雑多岐にわたり、多忙を極めます。</div>
+    <p class="bigq">Karate Win は、<span>選手募集以降の業務を、一緒に</span>引き受けます。</p>
+  </section>
+
+  <section id="tasks">
+    <h2>選手募集から大会後まで、Karate Win のサポート</h2>
+    <p class="lead">左が事務局のお仕事、右が Karate Win のサポートです。6つのサポートは、ひとつの仕組みでつながっています。</p>
+    <div class="colhead" aria-hidden="true"><div></div><div class="h1">大会事務局のお仕事</div><div></div><div class="h2">Karate Win のサポート</div></div>
+
+    <div class="phase"><b>準備</b><span>選手募集から大会の前まで</span></div>
+    <div class="task">
+      <div class="ic"><svg><use href="#i-pamph"/></svg><i>1</i></div>
+      <div class="job"><span class="lab">事務局のお仕事</span><h3>選手募集のパンフレットづくり</h3><p>大会要項・クラス・参加費・申込方法をまとめて、道場や保護者に配ります。</p></div>
+      <div class="arrow"><svg><use href="#i-arrow"/></svg></div>
+      <div class="sup"><span class="lab">Karate Win のサポート</span><h3>選手募集パンフレット作成システム</h3><p>登録した大会とクラスから、申込用の QR コードつきのパンフレットを作れます。QR を読み取れば、そのまま申込画面が開きます。</p></div>
+    </div>
+    <div class="task">
+      <div class="ic"><svg><use href="#i-phone"/></svg><i>2</i></div>
+      <div class="job"><span class="lab">事務局のお仕事</span><h3>選手の募集と名簿のとりまとめ</h3><p>道場への依頼、名簿の取りまとめ、問い合わせへの対応、締切後の修正…。</p></div>
+      <div class="arrow"><svg><use href="#i-arrow"/></svg></div>
+      <div class="sup"><span class="lab">Karate Win のサポート</span><h3>選手のスマホ登録システム</h3><ul><li>保護者がスマートフォンで直接申込（SMS で本人確認）</li><li>学年・性別に合うクラスだけが出るので、選び間違いが減る</li><li>締切までは保護者ご自身が修正・取消</li><li>名簿はいつでも一覧で確認、CSV で取り出し</li></ul></div>
+    </div>
+    <div class="task">
+      <div class="ic"><svg><use href="#i-bracket"/></svg><i>3</i></div>
+      <div class="job"><span class="lab">事務局のお仕事</span><h3>トーナメント編成・進行表・当日パンフレット</h3><p>クラスごとのブロック分け、シード、同じ道場の対戦を避ける配置、コート割り、進行表、当日配るパンフレットの作成と印刷。</p></div>
+      <div class="arrow"><svg><use href="#i-arrow"/></svg></div>
+      <div class="sup"><span class="lab">Karate Win のサポート</span><h3>トーナメント編成・進行表作成の AI サポート</h3><p>集まった申込から、ブロック分け・シード・同じ道場の対戦を避ける初期配置までを自動で作成。画面で選手を動かして仕上げ、ゼッケン・コート割り・進行表につなげます。</p></div>
+    </div>
+
+    <div class="phase"><b>当日</b><span>大会の日</span></div>
+    <div class="task">
+      <div class="ic"><svg><use href="#i-timer"/></svg><i>4</i></div>
+      <div class="job"><span class="lab">事務局のお仕事</span><h3>試合の運営</h3><p>各コートの試合時間・得点の管理、結果の記録、進み具合の把握。</p></div>
+      <div class="arrow"><svg><use href="#i-arrow"/></svg></div>
+      <div class="sup"><span class="lab">Karate Win のサポート</span><h3>得点表示タイマーシステムの運用管理</h3><p>各コートのパソコンで試合時間と得点を大きく表示し、結果はそのまま記録して、試合速報と大会後の集計に使います。</p></div>
+    </div>
+    <div class="task">
+      <div class="ic"><svg><use href="#i-podium"/></svg><i>5</i></div>
+      <div class="job"><span class="lab">事務局のお仕事</span><h3>表彰式の対応</h3><p>入賞者の確定、賞状の準備、呼び出し。結果の問い合わせへの対応。</p></div>
+      <div class="arrow"><svg><use href="#i-arrow"/></svg></div>
+      <div class="sup"><span class="lab">Karate Win のサポート</span><h3>試合速報・トーナメント表の勝ち上がり表示</h3><p>コートで確定した結果が、トーナメント表に自動で反映。勝ち上がりが赤い線で分かるので、入賞者の確認がすぐにできます。保護者のスマートフォンにも速報が届きます。</p></div>
+    </div>
+
+    <div class="phase"><b>試合終了後</b><span>大会のあと</span></div>
+    <div class="task">
+      <div class="ic"><svg><use href="#i-report"/></svg><i>6</i></div>
+      <div class="job"><span class="lab">事務局のお仕事</span><h3>試合結果のとりまとめ、スポンサーへの報告</h3><p>入賞者一覧、参加人数、試合数などを集計して、報告書にまとめます。</p></div>
+      <div class="arrow"><svg><use href="#i-arrow"/></svg></div>
+      <div class="sup"><span class="lab">Karate Win のサポート</span><h3>ベスト8のまとめと、統計資料の作成</h3><p>クラスごとのベスト8、参加選手数、試合数などの統計を、試合の記録から資料にまとめます。スポンサーへの報告や次回の役員会にそのまま使えます。</p></div>
     </div>
   </section>
 
-  <section id="features">
-    <h2>Karate Win でできること</h2>
-    <div class="feats">
-      <div class="feat"><div class="k">申込</div><h3>QR コードとスマートフォンで申込</h3><p>保護者が QR から直接申し込みます。学年と性別に合うクラスだけが出るので、選び間違いが減ります。締切までは保護者ご自身で修正できます。</p></div>
-      <div class="feat"><div class="k">編成</div><h3>申込からトーナメント表へ</h3><p>集まった申込をもとに、クラスのブロック分けやシードの配置を行い、トーナメント表を作ります。</p></div>
-      <div class="feat"><div class="k">試合</div><h3>試合タイマーと得点表示</h3><p>各コートのパソコンで試合時間と得点を表示し、試合の結果を記録します。</p></div>
-      <div class="feat"><div class="k">速報</div><h3>トーナメント表で試合速報</h3><p>コートで確定した結果が、トーナメント表に自動で反映されます。勝ち上がりは赤い線で一目で分かります。</p></div>
-      <div class="feat"><div class="k">動画</div><h3>お子さまの試合動画</h3><p>各コートで撮影した試合を、会員の保護者の方がスマートフォンで見られます。</p></div>
-      <div class="feat"><div class="k">道場</div><h3>道場の練習試合にも</h3><p>大会と同じタイマー・得点表示のソフトを道場でも使え、大会さながらの練習試合ができます。</p></div>
+  <section id="screens">
+    <h2>実際の画面</h2>
+    <p class="lead">事務局の画面はパソコンで、保護者の画面はスマートフォンで使います。画面の画像は見本で、名前・大会名はすべて架空です。</p>
+    <h3 class="sgh">選手募集・申込</h3>
+    <div class="shots">
+      <figure><img src="images/org-t-qr.jpg" alt="申込QRの画面（見本）" loading="lazy" width="1030"><figcaption>申込 QR の発行<small>パンフレットに載せるだけ</small></figcaption></figure>
+      <figure><img src="images/org-t-summary.jpg" alt="申込状況の画面（見本）" loading="lazy" width="1030"><figcaption>申込状況の確認<small>名簿はいつでも最新</small></figcaption></figure>
+      <figure><img src="images/org-t-classes-count.jpg" alt="クラスごとの人数の画面（見本）" loading="lazy" width="1030"><figcaption>クラスごとの人数<small>ブロック分けの目安に</small></figcaption></figure>
     </div>
+    <h3 class="sgh">トーナメント編成・進行表</h3>
+    <div class="shots two">
+      <figure><img src="images/lp-bracket.jpg" alt="トーナメント編成の画面イメージ" loading="lazy" width="1200"><figcaption>トーナメント編成<small>同じ道場の1回戦を避けて自動で配置。つかんで動かして仕上げ</small></figcaption></figure>
+      <figure><img src="images/lp-schedule.jpg" alt="試合進行表の画面イメージ" loading="lazy" width="1200"><figcaption>試合進行表<small>コートごとの時刻を自動で計算。そのまま印刷・タイマーへ</small></figcaption></figure>
+    </div>
+    <h3 class="sgh">試合当日・大会後</h3>
+    <div class="shots">
+      <figure><img class="tv" src="images/lp-timer.jpg" alt="得点表示タイマーのイメージ" loading="lazy" width="1280"><figcaption>得点表示タイマー<small>大きく見やすい表示。試合結果はそのまま記録</small></figcaption></figure>
+      <figure><img class="ph" src="images/lp-live.jpg" alt="試合速報のトーナメント表のイメージ" loading="lazy" width="390"><figcaption>試合速報（トーナメント表）<small>勝ち上がりがスマホで見られます</small></figcaption></figure>
+      <figure><img class="ph" src="images/lp-video.jpg" alt="試合動画の画面イメージ" loading="lazy" width="390"><figcaption>試合動画<small>わが子の試合をマイページで見返せます</small></figcaption></figure>
+    </div>
+    <p class="note">使い方は <a href="/organizer">主催者の方へ</a> のページで、画面の見本つきでご案内しています。</p>
   </section>
 
-  <section id="live">
-    <h2>大会当日、保護者の方には</h2>
+  <section id="compare">
+    <h2>これまでと、Karate Win を使うと</h2>
+    <table class="cmp">
+      <thead><tr><th></th><th>これまで</th><th class="kw">Karate Win なら</th></tr></thead>
+      <tbody>
+        <tr><td>選手の申込</td><td>道場ごとの名簿を紙・メール・FAX で集めて、手で打ち直す</td><td class="kw">保護者がスマホで直接申込。名簿は自動でひとつに</td></tr>
+        <tr><td>締切後の修正</td><td>電話を受けて、名簿とトーナメント表を手で直す</td><td class="kw">締切までは保護者ご自身が修正・取消</td></tr>
+        <tr><td>トーナメント編成</td><td>毎回ほぼ手作業。同じ道場の対戦を目で探す</td><td class="kw">初期配置を自動で作成し、画面で動かして仕上げ</td></tr>
+        <tr><td>当日の結果</td><td>記録用紙を本部に集めて、手で書き写す</td><td class="kw">タイマーで確定した結果が、そのまま速報と記録に</td></tr>
+        <tr><td>大会後の報告</td><td>結果を数え直して、報告書を一から作る</td><td class="kw">ベスト8・参加数・試合数を資料にまとめて出力</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="parents">
+    <h2>保護者の方にも、喜ばれる大会に</h2>
     <div class="live">
       <div>
         <h3>お子さまの試合を、スマートフォンで</h3>
-        <p>大会当日、登録された保護者の携帯電話に、試合速報の URL を SMS でお送りします。開くとお子さまのクラスのトーナメント表が出て、お子さまの行には印が付きます。</p>
-        <p>会場のどこにいても、次の試合や勝ち上がりが分かります。</p>
+        <p>大会当日、申込のときに登録された保護者の携帯電話に、試合速報の URL を SMS でお送りします。会場のどこにいても、お子さまの次の試合や勝ち上がりが分かります。</p>
+        <p>大会のあとは、各コートで撮影した試合の動画を、会員の保護者の方がスマートフォンで見られます。「わが子の試合を見返せる大会」として、参加者の満足度を高めます。</p>
       </div>
       <figure class="shot"><img src="images/step8-live.jpg?v=2" alt="試合速報の画面（見本）" loading="lazy" width="390"></figure>
     </div>
   </section>
 
-  <section id="flow">
-    <h2>大会の流れ</h2>
-    <ol class="flow">
-      <li><b>大会の登録</b><span>主催者がクラスを登録し、申込 QR をパンフレットや案内に載せます。</span></li>
-      <li><b>選手の申込</b><span>保護者が QR から選手を登録します。道場からのまとめての申込にも対応しています。</span></li>
-      <li><b>トーナメント表の作成</b><span>締切後、申込をもとにブロック分けとトーナメント表を作ります。</span></li>
-      <li><b>大会当日</b><span>コートのタイマーで試合を進め、結果は試合速報に反映されます。</span></li>
-      <li><b>大会のあと</b><span>試合動画を、会員の保護者の方へお届けします。</span></li>
-    </ol>
-  </section>
-
   <section id="safety">
-    <h2>安心してお使いいただくために</h2>
+    <h2>選手の個人情報も、安心して</h2>
     <div class="box"><ul>
-      <li>申込は、保護者の方の携帯電話に届く SMS の認証コードで、ご本人であることを確かめてから受け付けます。</li>
-      <li>携帯電話番号は暗号化して保存し、主催者の画面にも表示しません。</li>
+      <li>申込は、保護者の携帯電話に届く SMS の認証コードで、ご本人であることを確かめてから受け付けます。</li>
+      <li>携帯電話番号は暗号化して保存し、事務局の画面にも表示しません。</li>
+      <li>事務局のアカウントは、運営が主催者であることを確かめてから発行し、扱えるのはご自分の大会だけです。</li>
       <li>お子さまが写る試合動画は、大会の関係者だけが見られるようにしています。</li>
-      <li>試合動画などのお知らせの SMS は、受け取ることに同意された方にだけお送りし、いつでも止められます。</li>
     </ul></div>
   </section>
 
-  <section id="contact">
-    <h2>大会で使いたい方へ</h2>
-    <div class="box" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center">
-      <div>
-        <p style="font-weight:800;font-size:18px;margin-bottom:6px">利用申込から、大会の申込受付まで</p>
-        <ol style="margin-left:1.3em;color:var(--txt2)">
-          <li>このサイトの申込フォームから、主催団体・ご担当者・大会の内容を送る</li>
-          <li>運営が主催者であることを確かめ、招待メールをお送りする（ご自身でパスワードを決めて、すぐに使えます）</li>
-          <li>管理画面で大会を登録し、QR コードで選手申込を受け付ける</li>
-        </ol>
-      </div>
-      <a href="/apply" style="display:inline-block;text-decoration:none;background:var(--navy);color:#fff;font-weight:900;font-size:18px;padding:14px 26px;border-radius:12px;white-space:nowrap">利用申込へ進む →</a>
+  <section id="start">
+    <h2>ご利用までの流れ</h2>
+    <div class="steps4">
+      <div><b>利用申込</b><span>フォームから、主催団体・ご担当者・大会の内容をお送りください。</span></div>
+      <div><b>運営からご連絡</b><span>主催者であることを確かめ、大会の規模や日程をうかがいます。</span></div>
+      <div><b>招待メールが届く</b><span>ご自身でパスワードを決めると、すぐに大会設定の画面が使えます。</span></div>
+      <div><b>大会を登録</b><span>クラスを登録して申込 QR を配れば、選手申込の受付が始まります。</span></div>
     </div>
-    <p class="note">使い方は <a href="/organizer">主催者の方へ</a> のページで、画面の見本つきでご案内しています。</p>
+  </section>
+
+  <section id="faq" class="faq">
+    <h2>よくあるご質問</h2>
+    <details><summary>どの機能が使えますか？</summary><p>選手の申込受付、トーナメント表の作成、試合タイマー・得点表示、試合速報、試合動画、結果のまとめまで、すべての機能をセットでお使いいただけます。申込のデータがトーナメント表に、試合の結果が速報や動画、結果のまとめに、とつながっているので、準備から大会後まで同じ仕組みで進められます。</p></details>
+    <details><summary>費用はどのくらいかかりますか？</summary><p>大会の規模（選手数・コート数など）によって変わります。利用申込のフォームから大会の内容をお送りいただければ、運営からご案内します。</p></details>
+    <details><summary>パソコンに詳しくない事務局でも使えますか？</summary><p>使い方は、画面の見本つきの手順（<a href="/organizer">主催者の方へ</a>）でご案内しています。クラスの登録は、前回のパンフレットのクラス名を貼り付けるだけでも作れます。分からないところは運営がお手伝いします。</p></details>
+    <details><summary>道場からまとめて申し込みたいという声にも対応できますか？</summary><p>はい。保護者がスマートフォンで申し込む方法に加えて、道場からまとめて申し込む方法にも対応しています。</p></details>
+    <details><summary>当日の運営者（記録係など）は何をすればよいですか？</summary><p>各コートのパソコンで、得点表示タイマーを操作していただきます。操作は手順書と事前の説明でサポートします。</p></details>
+  </section>
+
+  <section>
+    <div class="final">
+      <h2>次の大会から、事務局をもっと楽に。</h2>
+      <p>まずは利用申込のフォームから、大会のことを教えてください。<br>Karate Win の運営が、主催者のみなさまといっしょに進めます。</p>
+      <a class="btn" href="/apply">大会での利用を申し込む →</a>
+      <p class="sub">使い方を先に見たい方は <a href="/organizer">主催者の方へ</a></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="parent-note"><b>保護者の方へ</b><span>お子さまの選手登録（大会の申込）の手順は、こちらのページでご案内しています。</span><a href="/parents">選手登録の手順を見る →</a></div>
   </section>
 </main>
 

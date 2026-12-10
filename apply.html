@@ -7,7 +7,8 @@
 <meta name="description" content="Karate Win を大会で使いたい主催者・大会事務局の方の申込フォームです。内容を確かめたうえで、運営から招待メールをお送りします。" />
 <link rel="canonical" href="https://www.karatewin.com/apply" />
 <link rel="stylesheet" href="/assets/site.css" />
-<!-- karatewin-home apply.html v1.1 (2026-12-09): 流れの3番目を招待メールに変更。
+<!-- karatewin-home apply.html v1.2 (2026-12-10): 「使いたい機能」の選択をやめ、すべての機能をセットで使えることを示す一覧に変更。
+     v1.1 (2026-12-09): 流れの3番目を招待メールに変更。
      v1.0 (2026-12-09): 主催者からの利用申込フォーム。送信先は Supabase の関数 kw_org_apply（kw_org_apply_v1.sql）。 -->
 <style>
   .form{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:18px}
@@ -29,6 +30,11 @@
   .f label.ck,.ck{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:700}
   .ck input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:var(--navy)}
   .ck small{display:block;font-weight:600;color:var(--txt3);font-size:14px}
+  .feats-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .feats-list li{border:2px solid #a9ddd2;background:#e7f6f2;border-radius:10px;padding:10px 12px 10px 38px;position:relative}
+  .feats-list li::before{content:"✓";position:absolute;left:12px;top:9px;color:#0d7a6a;font-weight:900;font-size:18px}
+  .feats-list b{display:block;font-size:16px}
+  .feats-list span{display:block;font-size:14px;color:var(--txt3);font-weight:600}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
   .submit{display:block;width:100%;min-height:58px;border:none;border-radius:12px;background:var(--navy);color:#fff;font:inherit;font-size:19px;font-weight:900;cursor:pointer;margin-top:8px}
   .submit:disabled{opacity:.5;cursor:not-allowed}
@@ -36,7 +42,7 @@
   .msg.err{background:#ffe6e8;border:2px solid #d9485a;color:#9a1020}
   .done{background:#fff;border:2px solid #4caf73;border-radius:16px;padding:26px}
   .done h2{border-left-color:#176b3a}
-  @media (max-width:760px){.row,.checks{grid-template-columns:1fr}.form{padding:18px}}
+  @media (max-width:760px){.row,.checks,.feats-list{grid-template-columns:1fr}.form{padding:18px}}
 </style>
 </head>
 <body>
@@ -107,14 +113,16 @@
       </div>
       <div class="f" id="w-t_players" style="max-width:320px"><label for="t_players">見込みの選手数<span class="opt">任意</span></label>
         <input type="text" id="t_players" maxlength="20" placeholder="例：300名" /></div>
-      <div class="f"><span class="lbl">使いたい機能<span class="opt">任意・いくつでも</span></span>
-        <div class="checks">
-          <label class="ck"><input type="checkbox" name="feat" value="entry" checked /><span>選手の申込受付<small>QR とスマートフォンで申込</small></span></label>
-          <label class="ck"><input type="checkbox" name="feat" value="bracket" /><span>トーナメント表の作成<small>ブロック分け・シード</small></span></label>
-          <label class="ck"><input type="checkbox" name="feat" value="timer" /><span>試合タイマー・得点表示<small>各コートのパソコンで</small></span></label>
-          <label class="ck"><input type="checkbox" name="feat" value="live" /><span>試合速報<small>トーナメント表で保護者へ</small></span></label>
-          <label class="ck"><input type="checkbox" name="feat" value="video" /><span>試合動画<small>撮影と保護者への配信</small></span></label>
-        </div></div>
+      <div class="f"><span class="lbl">Karate Win でお使いいただける機能</span>
+        <p class="hint" style="margin:0 0 8px">次の機能は、すべてセットでお使いいただけます。申込のデータがトーナメント表に、試合の結果が速報や動画に、とつながっています。</p>
+        <ul class="feats-list">
+          <li><b>選手の申込受付</b><span>QR とスマートフォンで申込、SMS で本人確認</span></li>
+          <li><b>トーナメント表の作成</b><span>ブロック分け・シード・ゼッケン・コート割り</span></li>
+          <li><b>試合タイマー・得点表示</b><span>各コートのパソコンで表示し、結果を記録</span></li>
+          <li><b>試合速報</b><span>トーナメント表の勝ち上がりを保護者のスマホへ</span></li>
+          <li><b>試合動画</b><span>各コートで撮影し、保護者へ配信</span></li>
+          <li><b>結果のまとめ</b><span>ベスト8・参加人数・試合数の資料</span></li>
+        </ul></div>
 
       <h3>ご質問など</h3>
       <div class="f"><label for="message">ご質問・ご要望<span class="opt">任意</span></label>
@@ -161,7 +169,7 @@ $('f').addEventListener('submit', async (ev) => {
   if (first) { $('w-' + first).scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
   const p = { org_name: v('org_name'), org_type: v('org_type'), org_contact: v('org_contact'), person_name: v('person_name'), email: v('email'),
     phone: v('phone'), t_name: v('t_name'), t_date: v('t_date'), t_venue: v('t_venue'), t_players: v('t_players'), message: v('message'),
-    features: [...document.querySelectorAll('input[name=feat]:checked')].map((x) => x.value), consent: true, website: $('website').value };
+    consent: true, website: $('website').value };
   $('send').disabled = true; $('send').textContent = '送信中…'; $('send-msg').innerHTML = '';
   let r;
   try {
