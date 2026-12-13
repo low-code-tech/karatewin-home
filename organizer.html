@@ -3,12 +3,13 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Karate Win｜主催者の方へ 大会の登録と申込受付の手順</title>
-<meta name="description" content="Karate Win で大会を登録し、申込QRを発行して、届いた申込を確認するまでの手順を、画面の見本つきでご案内します。" />
+<title>Karate Win｜主催者の方へ 大会の登録・申込受付・トーナメント編成の手順</title>
+<meta name="description" content="Karate Win で大会を登録し、申込QRを発行して、届いた申込を確認し、トーナメント編成・進行表・印刷用 PDF を作るまでの手順を、画面の見本つきでご案内します。" />
 <link rel="canonical" href="https://www.karatewin.com/organizer" />
 <meta name="robots" content="noindex" />
 <link rel="stylesheet" href="/assets/site.css" />
-<!-- karatewin-home organizer.html v1.7 (2026-12-11): 画面の流れの図を第3版に（運営が SMS を送る）。SMS は運営が送ることを書き足した。
+<!-- karatewin-home organizer.html v1.8 (2026-12-13): 「トーナメントを編成する」「進行表を作る」「印刷用 PDF を作る」の章を追加（編成画面 admin-bracket v3.16。画面の画像は架空の大会・選手名）。手順9の「運営と進めます」を、事務局が編成画面で進める書き方に。
+     v1.7 (2026-12-11): 画面の流れの図を第3版に（運営が SMS を送る）。SMS は運営が送ることを書き足した。
      v1.6 (2026-12-11): 「画面の流れ（全体図）」を追加。ホームページからの案内をはずし、大会設定の画面と招待メールから開くページに（検索にも出さない）。
      v1.5 (2026-12-10): 招待メールの期限切れの案内を「パスワードを忘れた方」に変更。
      v1.4 (2026-12-09): アカウントの発行を招待メール（ご自身でパスワードを決める）に変更。
@@ -27,10 +28,10 @@
 
 <div class="hero"><div class="hero-in">
   <span class="tag">大会の主催者・事務局の方へ</span>
-  <h1>大会を登録して、<br>選手申込を受け付けます</h1>
-  <p>パソコンで大会とクラスを登録すると、申込用の QR コードができます。<br>保護者の方はスマートフォンでその QR を読み取り、選手を登録します。</p>
+  <h1>大会を登録して、<br>選手申込からトーナメント表・進行表まで</h1>
+  <p>パソコンで大会とクラスを登録すると、申込用の QR コードができます。<br>保護者の方はスマートフォンでその QR を読み取り、選手を登録します。<br>締切のあとは、届いた申込からトーナメント表と進行表を作り、印刷用の PDF にします。</p>
   <nav class="toc" aria-label="このページの内容">
-    <a href="#flow">全体の流れ</a><a href="#map">画面の流れ（全体図）</a><a href="#prepare">用意するもの</a><a href="#steps">登録の手順</a><a href="#entries">申込の確認</a><a href="#faq">よくある質問</a>
+    <a href="#flow">全体の流れ</a><a href="#map">画面の流れ（全体図）</a><a href="#prepare">用意するもの</a><a href="#steps">登録の手順</a><a href="#entries">申込の確認</a><a href="#bracket">トーナメント編成</a><a href="#schedule">進行表</a><a href="#print">印刷用 PDF</a><a href="#faq">よくある質問</a>
   </nav>
 </div></div>
 
@@ -43,6 +44,9 @@
       <li><b>下書きのまま動作を確かめる</b><span>QR をスマートフォンで読み取り、申込画面を試します。SMS は送られません。</span></li>
       <li><b>「受付中」にして QR を配る</b><span>QR をパンフレットや申込案内に載せます。</span></li>
       <li><b>届いた申込を確認する</b><span>申込状況を画面で見て、必要なら一覧を CSV で取り出します。</span></li>
+      <li><b>トーナメントを編成する</b><span>締切のあと、ブロック分け・シード・配置・ゼッケンを決めます。</span></li>
+      <li><b>進行表を作る</b><span>コートを割り当て、試合の時刻を決めます。</span></li>
+      <li><b>印刷用 PDF を作る</b><span>表紙・トーナメント表・進行表を、当日のパンフレット用の PDF にします。</span></li>
     </ol>
   </section>
 
@@ -178,7 +182,7 @@
     <li class="step wide" id="step9">
       <div class="step-text"><span class="no" aria-hidden="true">9</span><h3><span class="sr">手順9　</span>締切のあと</h3>
         <p>締切日時を過ぎると、保護者は申込を直せなくなります。申込の修正や取消の連絡は、大会事務局で受けてください。受付が終わったら、受付の状態を「締切」、大会のあとは「終了」にします。</p>
-        <p>トーナメント表の作成（ブロック分け・ゼッケン・コート割当）は、申込の確定後に Karate Win 運営と進めます。</p></div>
+        <p>申込が確定したら、<a href="#bracket">トーナメントの編成</a>に進みます。分からないところは Karate Win 運営がお手伝いします。</p></div>
     </li>
     </ol>
   </section>
@@ -208,6 +212,91 @@
     </ol>
   </section>
 
+
+  <section id="bracket">
+    <h2>トーナメントを編成する</h2>
+    <p class="lead">締切のあと、届いた申込からトーナメント表を作ります。大会設定の画面か申込管理の画面の上にある <span class="ui">編成</span> を押すと、編成の画面が開きます。上で大会を選び、<b>1 準備</b> から順に進めます。画面の画像は見本で、大会名・選手名はすべて架空です。</p>
+    <ol class="steps">
+    <li class="step wide" id="b1">
+      <div class="step-text"><span class="no" aria-hidden="true">1</span><h3>準備：申込を確かめ、クラスを整える</h3>
+        <ul>
+          <li><b>道場の一括申込</b>：道場から Excel で届いた申込は、ここで読み込みます。<span class="ui">ひな形をダウンロード</span> で、大会のクラスや性別・学年を選ぶだけのひな形が出ます。道場ごとのファイルを順に読むと追記され、直したファイルを読み直すと上書きされます。</li>
+          <li><b>除外</b>：いたずらや二重の申込を「除外」にします。除外した申込はトーナメント表に入りません。</li>
+          <li><b>道場名の名寄せ</b>：「○○道場」「○○空手道場」のような書き方の違いを1つにそろえます。同じ道場の選手を1回戦で当てないための大切な準備です。</li>
+          <li><b>編成用クラスへの振り分け</b>：一部・二部のように、締切後に分けるクラスへ選手を振り分けます。</li>
+        </ul></div>
+      <figure class="shot"><img src="images/org-b-prep.jpg" alt="編成の画面の1 準備（見本）" loading="lazy" width="1440"></figure>
+    </li>
+    <li class="step wide" id="b2">
+      <div class="step-text"><span class="no" aria-hidden="true">2</span><h3>分割とシード：ブロック数とシードを決める</h3>
+        <p>クラスごとの人数から、ブロック数（1・2・4・8）を自動で提案します。目安は1ブロック16名、上限は30名で、変えることもできます。</p>
+        <p>クラスの行を押すと、右にそのクラスの選手が出ます。<b>シード</b>（1〜8）を選手ごとに選びます。シード1〜4は表の4隅に入ります。選手の欄には、前の大会の結果（公式戦績）と、保護者が書いた戦歴が出ます。</p>
+        <div class="point">前の大会の結果を Karate Win で残している場合は、下の <span class="ui">前の大会の戦績からシードを入れる</span> で、優勝 → 準優勝 → 3位の順に自動で入れられます。<span class="ui">確かめる</span> で一覧を見てから <span class="ui">この内容でシードを入れる</span> を押します。すでにシードのあるクラスは変わりません。</div></div>
+      <figure class="shot"><img src="images/org-b-seed.jpg" alt="ブロック数とシードの画面（見本）" loading="lazy" width="1352"></figure>
+    </li>
+    <li class="step wide" id="b3">
+      <div class="step-text"><span class="no" aria-hidden="true">3</span><h3>配置と調整：自動の配置案を確かめて、保存する</h3>
+        <p>左のクラスを押すと、自動で配置した案が出ます。シードは決まった位置に入り、同じ道場の選手はなるべく1回戦で当たらないようにしてあります。</p>
+        <ul>
+          <li><b>入れ替え</b>：選手の行をつかんで別の行に落とすと、2人が入れ替わります（選手を押してから別の行を押しても同じです）。<span class="ui">元に戻す</span> も使えます。</li>
+          <li><b>注意の表示</b>：1回戦で同じ道場の選手が当たる組は、赤い行と注意で知らせます。</li>
+          <li><b>固</b>：押した選手は、<span class="ui">配置し直す</span> を押しても動きません。</li>
+          <li><b>選手の戦歴</b>：選手の行にマウスを重ねると、前の大会の結果と戦歴が横に出ます。</li>
+        </ul>
+        <div class="point">最後に必ず <span class="ui">保存</span> を押してください。保存するまでは確定しません（「保存していない変更があります」と出ます）。</div></div>
+      <figure class="shot"><img src="images/org-b-place.jpg" alt="自動で配置した案のトーナメント表（見本）" loading="lazy" width="1352"></figure>
+    </li>
+    <li class="step wide" id="b4">
+      <div class="step-text"><span class="no" aria-hidden="true">4</span><h3>ゼッケン：番号を振って、固定する</h3>
+        <p><span class="ui">振り直す</span> を押すと、トーナメント表の位置から番号を振ります（A ブロックの上から A1、A2 …）。形と組手の両方に出る選手は、ゼッケンは1つです。</p>
+        <p>保護者へゼッケンの切れを送ったら <span class="ui">固定する</span> を押します。固定すると振り直せなくなります。</p></div>
+      <figure class="shot"><img src="images/org-b-bib.jpg" alt="ゼッケンの画面（見本）" loading="lazy" width="1440"></figure>
+    </li>
+    </ol>
+  </section>
+
+  <section id="schedule">
+    <h2>進行表を作る</h2>
+    <p class="lead">トーナメント表を保存したクラスから、コートの割り当てと試合の時刻を決めます。同じ編成の画面の <b>5 コート</b>・<b>6 進行表</b> で進めます。</p>
+    <ol class="steps">
+    <li class="step wide" id="s5">
+      <div class="step-text"><span class="no" aria-hidden="true">5</span><h3>コート：コートを登録して、クラスを割り当てる</h3>
+        <ul>
+          <li><b>コートの設定</b>：会場ごとに、コートの番号（1、2、3 …）を登録して <span class="ui">コートを保存</span> を押します。</li>
+          <li><b>コート割当</b>：<span class="ui">自動で割り当てる</span> を押すと、1ブロック＝1コートで、空きの早いコートにクラスを入れます。クラスごとに午前・午後、ブロックのコート、決勝のコートを選び直せます。</li>
+          <li><b>敗者復活</b>：行う大会は <span class="ui">この大会では敗者復活を行う</span> にチェックを入れます。</li>
+        </ul>
+        <p>コートごとのクラス数・試合数と、終わる時刻の目安が出ます。決めたら <span class="ui">割当を保存</span> を押します。</p></div>
+      <figure class="shot"><img src="images/org-b-court.jpg" alt="コートの設定とコート割当の画面（見本）" loading="lazy" width="1352"></figure>
+    </li>
+    <li class="step wide" id="s6">
+      <div class="step-text"><span class="no" aria-hidden="true">6</span><h3>進行表：時刻を決めて、仕上げる</h3>
+        <p>上の欄に時刻を入れると、コートごとの試合の時刻を自動で計算して、下にコート × 時刻の表を出します。</p>
+        <ul>
+          <li><b>時刻</b>：開始式・午前の試合開始・昼休み（始まり・終わり）・表彰式の長さ。昼休みにかかるクラスは、まるごと昼休みのあとへ回します。</li>
+          <li><b>形の進め方</b>：組手と混ぜる／午前の最初に形をまとめる／形は1つのコートで通して行う、から選びます。</li>
+          <li><b>決勝の時間</b>：「部の最後（形の決勝は形の試合のあと）」か「クラスが終わったらすぐ」を選びます。</li>
+          <li><b>1試合の時間</b>：選手の入れ替えを含めた分で入れます（組手・形）。</li>
+          <li><b>手直し</b>：表の枠をつかんで、別のコートや時刻へ落とせます。決勝の枠も動かせます。<span class="ui">決勝の時刻を戻す</span> で計算した時刻に戻ります。</li>
+        </ul>
+        <div class="point">最後に <span class="ui">保存</span> を押してください。</div></div>
+      <figure class="shot"><img src="images/org-b-sched.jpg" alt="時刻の設定と試合進行表の画面（見本）" loading="lazy" width="1352"></figure>
+    </li>
+    </ol>
+  </section>
+
+  <section id="print">
+    <h2>印刷用 PDF を作る</h2>
+    <p class="lead">表紙・トーナメント表・進行表を、当日のパンフレット用の PDF にまとめます。</p>
+    <ol class="flow">
+      <li><b>表紙の内容を運営へ送る</b><span>大会名・開催日時・会場・主催（後援・協賛があればその名前）を Karate Win 運営へお知らせください。運営が表紙を作ります。</span></li>
+      <li><b>トーナメント表を PDF にする</b><span>「3 配置と調整」でクラスを選び、<span class="ui">印刷</span> を押します。印刷の画面で送信先（プリンター）を <b>「PDF に保存」</b> にして保存します。1クラスが A4 縦の1枚に入ります。シードの ★ とゼッケンも入ります。</span></li>
+      <li><b>進行表を PDF にする</b><span>「6 進行表」の表の右上の <span class="ui">印刷</span> を押し、同じように「PDF に保存」を選びます。A4 縦の1枚に、コートと時刻の表が入ります。</span></li>
+      <li><b>運営がひとつにまとめて、確かめてから印刷</b><span>保存した PDF を運営へお送りください（編成の画面のデータから、運営が作ることもできます）。表紙とあわせてひとつの PDF にしてお渡しします。内容を確かめてから、印刷・配布してください。</span></li>
+    </ol>
+    <div class="point" style="margin-top:12px">印刷の画面で「余白」を「なし」や「最小」にすると、きれいに1枚に入ります。トーナメント表の選手名が変わったら、保存してから印刷し直してください。</div>
+  </section>
+
   <section id="faq" class="faq">
     <h2>よくある質問</h2>
     <details><summary>「受付中」にして保存できません</summary><p>申込締切日時が入っているか、保存済みの申込用クラスが1つ以上あるかを確かめてください。クラスを作ったあと <b>「クラスを保存」</b> を押していないと、クラスがないものとして扱われます。いったん「下書き」で保存し、クラスを登録・保存してから「受付中」にしてください。</p></details>
@@ -221,6 +310,8 @@
     <details><summary>「このアカウントは、大会事務局として登録されていません」と出ます</summary><p>ログインしたアカウントが、まだ事務局として登録されていません。Karate Win 運営へご連絡ください。</p></details>
     <details><summary>道場からまとめて申し込みたいと言われました</summary><p>道場からの一括申込にも対応しています。その場合も、大会当日に試合速報を SMS でお送りするため、保護者の携帯電話番号を必ずお届けいただいています。進め方は Karate Win 運営へご相談ください。</p></details>
     <details><summary>「保存できませんでした（この大会を編集する権限がありません）」と出ます</summary><p>ログインしたアカウントが、その大会の事務局として登録されていません。Karate Win 運営へご連絡ください。</p></details>
+    <details><summary>保存したトーナメント表を作り直したい</summary><p>「3 配置と調整」でクラスを選び、<b>「配置し直す」</b>を押すと、自動で配置し直します（「固」を押した選手は動きません）。そのあと「保存」を押してください。試合が始まったクラスは、作り直さないでください。</p></details>
+    <details><summary>進行表が昼休みや決勝の時刻にうまく合いません</summary><p>「6 進行表」で、昼休みの始まり・終わりと「決勝の時間」の選び方を確かめてください。決勝の枠は、表の上でつかんで動かすこともできます。うまくいかないときは「決勝の時刻を戻す」で計算した時刻に戻せます。</p></details>
   </section>
 </main>
 
