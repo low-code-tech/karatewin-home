@@ -7,7 +7,8 @@
 <meta name="description" content="空手道大会の事務局のお仕事のうち、選手募集から大会後の結果のまとめまでを、Karate Win がいっしょに引き受けます。選手のスマホ申込、トーナメント編成、進行表、得点表示タイマー、試合速報、試合動画まで。" />
 <link rel="canonical" href="https://www.karatewin.com/" />
 <link rel="stylesheet" href="/assets/site.css" />
-<!-- karatewin-home index.html v3.4 (2026-12-11): 主催者マニュアル（/organizer）への案内をはずす（ログイン後の大会設定画面から見る）。
+<!-- karatewin-home index.html v3.5 (2026-12-13): 事務局のお仕事の3の下に、トーナメント編成と進行表づくりの ToDo を追加。サポートの最後に、表紙・トーナメント表・進行表の印刷用 PDF ができるまでの流れを追加（表紙は事務局からいただく大会名・日時・会場で Karate Win が作る）。
+     v3.4 (2026-12-11): 主催者マニュアル（/organizer）への案内をはずす（ログイン後の大会設定画面から見る）。
      v3.3 (2026-12-11): ヒーロー文言（表彰→試合速報発信）、得点表示に選手名、SMSのスマホ→試合動画のスマホ。編成サポートに印刷用PDF、画面説明の文言修正、動画にスロー・コマ送り。
      v3.2 (2026-12-10): 準備の1・2（役員会・事前準備）を外し、選手募集以降の6つのサポートに。事務局のお仕事の全体像を文章で示す。実際の画面に編成・進行表・得点表示・試合速報・試合動画を追加。
      v3.1 (2026-12-10): 機能を選んで使う案内をやめ、すべての機能をセットで使う書き方に変更。
@@ -59,6 +60,29 @@
   .colhead div{text-align:center;font-weight:900;font-size:17px;padding:8px;border-radius:12px}
   .colhead .h1{background:var(--pink);color:#fff}
   .colhead .h2{background:var(--teal);color:#fff}
+  /* トーナメント編成・進行表づくりの ToDo */
+  .todo{margin:-2px 0 18px 106px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px 20px}
+  .todo h3{font-size:18px;font-weight:900;margin-bottom:4px}
+  .todo .tl{font-size:15px;color:var(--txt3);margin-bottom:12px}
+  .todo-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .todo-col h4{font-size:16.5px;font-weight:900;color:var(--navy);padding:6px 12px;background:#eef1f6;border-radius:10px;margin-bottom:8px}
+  .todo-col ol{list-style:none;margin:0;padding:0}
+  .todo-col li{position:relative;padding:7px 0 7px 34px;border-bottom:1px dashed var(--line);font-size:15.5px;line-height:1.6;color:var(--txt2)}
+  .todo-col li:last-child{border-bottom:none}
+  .todo-col li::before{content:"";position:absolute;left:4px;top:10px;width:18px;height:18px;border:2px solid var(--pink);border-radius:5px;background:#fff}
+  .todo-col li b{color:var(--txt1,#141a26)}
+  .todo-col li small{display:block;color:var(--teal);font-weight:700;font-size:14px}
+  /* 印刷用 PDF ができるまで */
+  .pdf-flow{margin-top:30px;background:#fff;border:2px solid #a9ddd2;border-radius:18px;padding:20px}
+  .pdf-flow h3{font-size:20px;font-weight:900;margin-bottom:4px}
+  .pdf-flow .tl{font-size:15.5px;color:var(--txt2);margin-bottom:14px}
+  .pdf-steps{display:grid;grid-template-columns:1fr 30px 1fr 30px 1fr 30px 1fr;align-items:stretch}
+  .pdf-steps .st{background:var(--tealbg);border:1px solid #a9ddd2;border-radius:14px;padding:14px}
+  .pdf-steps .st b{display:block;font-size:17px;font-weight:900;margin-bottom:4px}
+  .pdf-steps .st b i{font-style:normal;display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;align-items:center;justify-content:center;margin-right:6px;font-size:15px}
+  .pdf-steps .st span{font-size:15px;color:var(--txt2);line-height:1.65;display:block}
+  .pdf-steps .st em{font-style:normal;display:inline-block;margin-top:6px;font-size:13px;font-weight:900;padding:1px 10px;border-radius:100px;background:#fff;color:var(--pink);border:1px solid #f2c3cf}
+  .pdf-steps .ar{display:flex;align-items:center;justify-content:center;color:var(--teal);font-size:22px;font-weight:900}
   /* 画面の見本 */
   .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   .shots figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
@@ -107,6 +131,8 @@
     .task .arrow svg{transform:rotate(90deg);width:28px;height:28px}
     .task .sup{grid-column:2}
     .colhead{display:none}
+    .todo{margin-left:0}.todo-cols{grid-template-columns:1fr}
+    .pdf-steps{grid-template-columns:1fr}.pdf-steps .ar{transform:rotate(90deg);height:30px}
     .shots,.steps4{grid-template-columns:1fr 1fr}
     .live{grid-template-columns:1fr}
   }
@@ -226,6 +252,34 @@
       <div class="sup"><span class="lab">Karate Win のサポート</span><h3>トーナメント編成・進行表作成の AI サポート</h3><ul><li>集まった申込から、ブロック分け・シード・同じ道場の対戦を避ける初期配置までを自動で作成。画面で選手を動かして仕上げ、ゼッケン・コート割り・進行表につなげます。</li><li>印刷用のトーナメント表、進行表などの PDF を作成します。</li></ul></div>
     </div>
 
+    <div class="todo">
+      <h3>トーナメント編成と進行表づくりの ToDo</h3>
+      <p class="tl">申込の締切のあと、事務局がすることです。下の緑の字が Karate Win の画面でできることです。</p>
+      <div class="todo-cols">
+        <div class="todo-col">
+          <h4>トーナメント編成</h4>
+          <ol>
+            <li><b>クラスごとの申込人数を確かめる</b><small>申込管理の画面で、いつでも最新の名簿</small></li>
+            <li><b>出場しない選手を外し、道場名の書き方をそろえ、一部・二部に振り分ける</b><small>名簿の画面で選んで直すだけ</small></li>
+            <li><b>ブロックに分ける</b><small>人数から、1ブロック16名くらいを目安に自動で分割</small></li>
+            <li><b>シードを決める</b><small>前回大会の入賞者から自動で付けられます</small></li>
+            <li><b>配置を確かめて、決める</b><small>シード・同じ道場の対戦を避けた配置案が最初から出ます。必要なところだけ入れ替えて保存</small></li>
+            <li><b>ゼッケンを振る</b><small>トーナメント表の順に自動で番号</small></li>
+          </ol>
+        </div>
+        <div class="todo-col">
+          <h4>進行表づくり</h4>
+          <ol>
+            <li><b>会場とコートの数を決める</b><small>コートの番号・名前を登録</small></li>
+            <li><b>どのクラスをどのコートで行うか決める</b><small>自動で割り当て、あとから直せます</small></li>
+            <li><b>時刻を決める</b><small>開始式・午前・昼休み・午後・表彰式と、1試合の時間を入れると、時刻を自動で計算</small></li>
+            <li><b>形の進め方と、決勝の時間を決める</b><small>決勝は「部の最後」か「クラスが終わったらすぐ」を選べます</small></li>
+            <li><b>進行表を見て仕上げる</b><small>試合の枠をつかんで、コート・時刻を動かせます</small></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
     <div class="phase"><b>当日</b><span>大会の日</span></div>
     <div class="task">
       <div class="ic"><svg><use href="#i-timer"/></svg><i>4</i></div>
@@ -246,6 +300,20 @@
       <div class="job"><span class="lab">事務局のお仕事</span><h3>試合結果のとりまとめ、スポンサーへの報告</h3><p>入賞者一覧、参加人数、試合数などを集計して、報告書にまとめます。</p></div>
       <div class="arrow"><svg><use href="#i-arrow"/></svg></div>
       <div class="sup"><span class="lab">Karate Win のサポート</span><h3>ベスト8のまとめと、統計資料の作成</h3><p>クラスごとのベスト8、参加選手数、試合数などの統計を、試合の記録から資料にまとめます。スポンサーへの報告や次回の役員会にそのまま使えます。</p></div>
+    </div>
+
+    <div class="pdf-flow">
+      <h3>当日パンフレット（印刷用 PDF）ができるまで</h3>
+      <p class="tl">表紙・トーナメント表・進行表を、印刷用の PDF にまとめます。印刷所に出すことも、事務局で印刷することもできます。</p>
+      <div class="pdf-steps">
+        <div class="st"><b><i>1</i>表紙</b><span>大会名・日時・会場・主催を事務局からいただき、Karate Win が表紙を作ります。</span><em>事務局：情報をお送りください</em></div>
+        <div class="ar" aria-hidden="true">→</div>
+        <div class="st"><b><i>2</i>トーナメント表</b><span>編成で決めた表を、クラスごとに A4 で。シードの印とゼッケンも入ります。</span></div>
+        <div class="ar" aria-hidden="true">→</div>
+        <div class="st"><b><i>3</i>進行表</b><span>コートと時刻の表を A4 で。決勝・表彰式の時刻も入ります。</span></div>
+        <div class="ar" aria-hidden="true">→</div>
+        <div class="st"><b><i>4</i>PDF にまとめて印刷</b><span>ひとつの PDF にまとめてお渡しします。内容をご確認いただいてから、印刷・配布してください。</span><em>事務局：内容のご確認</em></div>
+      </div>
     </div>
   </section>
 
